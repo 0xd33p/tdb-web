@@ -2,6 +2,8 @@
 
 Mã nguồn thedeepbuild.com: Next.js + Payload CMS 3 + PostgreSQL + Tailwind CSS.
 
+Deploy: xem [docs/DEPLOY.md](docs/DEPLOY.md).
+
 > [!IMPORTANT]
 > Repo này công khai. Không commit `.env`, khoá API hay file workflow bán.
 

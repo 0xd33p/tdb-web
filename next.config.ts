@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Image Docker chỉ chứa server và phần phụ thuộc thực sự dùng.
+  output: 'standalone',
   // Ảnh đại diện tải lên ở Setup Wizard (tối đa 5 MB).
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
   images: {

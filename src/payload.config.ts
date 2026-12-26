@@ -16,6 +16,8 @@ import { migrations } from './migrations'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default buildConfig({
+  // Đặt ở production để link đặt lại mật khẩu không phụ thuộc header Host của request.
+  serverURL: process.env.SERVER_URL || '',
   admin: {
     user: Admins.slug,
     // Không gọi Gravatar, tránh lộ hash email admin ra dịch vụ ngoài.
