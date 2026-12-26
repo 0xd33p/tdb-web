@@ -70,6 +70,7 @@ export interface Config {
     admins: Admin;
     media: Media;
     workflows: Workflow;
+    topics: Topic;
     posts: Post;
     subscribers: Subscriber;
     'payload-kv': PayloadKv;
@@ -82,6 +83,7 @@ export interface Config {
     admins: AdminsSelect<false> | AdminsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     workflows: WorkflowsSelect<false> | WorkflowsSelect<true>;
+    topics: TopicsSelect<false> | TopicsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -188,6 +190,10 @@ export interface Workflow {
   published?: boolean | null;
   featured?: boolean | null;
   order?: number | null;
+  /**
+   * Bắt buộc.
+   */
+  topic?: (number | null) | Topic;
   summary: string;
   price: number;
   cover?: (number | null) | Media;
@@ -225,6 +231,21 @@ export interface Workflow {
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics".
+ */
+export interface Topic {
+  id: number;
+  name: string;
+  /**
+   * Để trống: tự tạo từ tên.
+   */
+  slug: string;
+  order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -309,6 +330,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'workflows';
         value: number | Workflow;
+      } | null)
+    | ({
+        relationTo: 'topics';
+        value: number | Topic;
       } | null)
     | ({
         relationTo: 'posts';
@@ -411,6 +436,7 @@ export interface WorkflowsSelect<T extends boolean = true> {
   published?: T;
   featured?: T;
   order?: T;
+  topic?: T;
   summary?: T;
   price?: T;
   cover?: T;
@@ -434,6 +460,17 @@ export interface WorkflowsSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics_select".
+ */
+export interface TopicsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -512,8 +549,11 @@ export interface SiteSetting {
   description?: string | null;
   avatar?: (number | null) | Media;
   heroPhoto?: (number | null) | Media;
+  heroLabel?: string | null;
   headline?: string | null;
   intro?: string | null;
+  aboutTitle?: string | null;
+  aboutText?: string | null;
   bio?: {
     root: {
       type: string;
@@ -592,8 +632,11 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   description?: T;
   avatar?: T;
   heroPhoto?: T;
+  heroLabel?: T;
   headline?: T;
   intro?: T;
+  aboutTitle?: T;
+  aboutText?: T;
   bio?: T;
   demoVideos?:
     | T

@@ -72,7 +72,8 @@ describe('Setup Wizard', () => {
 
   it('shows only published workflows and builds the slug from the title', async () => {
     const { findWorkflow, getWorkflows } = await import('../../src/lib/workflows')
-    const data = { summary: 'Mô tả', price: 199000 }
+    const [topic] = (await payload.find({ collection: 'topics', sort: 'order' })).docs
+    const data = { summary: 'Mô tả', price: 199000, topic: topic.id }
     await payload.create({
       collection: 'workflows',
       data: { ...data, title: 'Đổi mới 1% mỗi ngày', slug: '', published: true },
@@ -108,6 +109,30 @@ describe('Setup Wizard', () => {
     })
     expect(live.publishedAt).toBeTruthy()
     expect((await getPosts(payload)).map((p) => p.slug)).toEqual(['bai-nhap'])
+  })
+
+  it('seeds topics, requires one per workflow and protects topics in use', async () => {
+    const { getWorkflows } = await import('../../src/lib/workflows')
+    const { filterByTopic } = await import('../../src/lib/topics')
+    const { docs: topics } = await payload.find({ collection: 'topics', sort: 'order' })
+    expect(topics).toHaveLength(8)
+
+    await expect(
+      payload.create({
+        collection: 'workflows',
+        data: { title: 'Thiếu chủ đề', slug: '', summary: 'x', price: 0 },
+      }),
+    ).rejects.toThrow(/Chủ đề chính/)
+
+    const published = await getWorkflows({}, payload)
+    const all = filterByTopic(published, 'khong-co')
+    expect(all.topics.map((t) => t.slug)).toEqual([topics[0].slug])
+    expect(all.shown).toHaveLength(published.length)
+    expect(filterByTopic(published, topics[0].slug).shown).toHaveLength(1)
+
+    await expect(payload.delete({ collection: 'topics', id: topics[0].id })).rejects.toThrow(
+      /đang có workflow/,
+    )
   })
 
   it('blocks creating an admin outside /setup', async () => {

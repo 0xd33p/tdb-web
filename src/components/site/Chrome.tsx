@@ -7,7 +7,14 @@ export function Header({ siteName }: { siteName: string }) {
   return (
     <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
       <Link href="/" className="flex items-center gap-2 font-bold">
-        <Image src="/brand/logo-dark.svg" alt="" width={28} height={28} />
+        <Image src="/brand/logo-dark.svg" alt="" width={28} height={28} className="home-dark:hidden" />
+        <Image
+          src="/brand/logo-light.svg"
+          alt=""
+          width={28}
+          height={28}
+          className="hidden home-dark:block"
+        />
         {siteName}
       </Link>
       <nav className="flex gap-5 text-sm">
@@ -33,7 +40,7 @@ export function Footer({ siteName, social }: { siteName: string; social: Social 
   ].filter((link): link is [string, string] => /^https?:\/\//.test(link[1] ?? ''))
 
   return (
-    <footer className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-3 border-t border-neutral-200 px-6 py-8 text-sm text-neutral-600">
+    <footer className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-3 border-t border-neutral-200 px-6 py-8 text-sm text-neutral-600 home-dark:border-white/10 home-dark:text-neutral-400">
       <p>© {new Date().getFullYear()} {siteName}</p>
       <ul className="flex gap-4">
         {links.map(([label, href]) => (

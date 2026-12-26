@@ -12,7 +12,7 @@ const adminOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
 export const Workflows: CollectionConfig = {
   slug: 'workflows',
   labels: { singular: 'Workflow', plural: 'Workflows' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'price', 'published', 'featured'] },
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'topic', 'price', 'published', 'featured'] },
   access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
   defaultSort: ['order', '-createdAt'],
   fields: [
@@ -37,7 +37,7 @@ export const Workflows: CollectionConfig = {
     },
     {
       name: 'featured',
-      label: 'Nổi bật ở trang chủ',
+      label: 'Nổi bật (đứng đầu ở trang chủ)',
       type: 'checkbox',
       defaultValue: false,
       admin: { position: 'sidebar' },
@@ -48,6 +48,15 @@ export const Workflows: CollectionConfig = {
       type: 'number',
       defaultValue: 0,
       admin: { position: 'sidebar' },
+    },
+    {
+      name: 'topic',
+      label: 'Chủ đề chính',
+      type: 'relationship',
+      relationTo: 'topics',
+      // Enforced here and not as NOT NULL, so rows created before topics survive the migration.
+      validate: (value: unknown) => Boolean(value) || 'Chọn chủ đề chính.',
+      admin: { description: 'Bắt buộc.' },
     },
     { name: 'summary', label: 'Mô tả ngắn', type: 'textarea', required: true, maxLength: 200 },
     { name: 'price', label: 'Giá (VND)', type: 'number', required: true, min: 0 },

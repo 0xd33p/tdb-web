@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Dark look for pages that render a .theme-dark element (currently the home page only). */
+@custom-variant home-dark (body:has(.theme-dark) &);
+
+body:has(.theme-dark) {
+  background: #0a0c12;
+  color: #f5f5f5;
+  color-scheme: dark;
+}
+
 /* Content written in /admin: restore the spacing that Tailwind's reset removes. */
 .rich-text > * + * {
   margin-top: 1rem;

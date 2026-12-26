@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { WorkflowGrid } from '@/components/site/WorkflowGrid'
+import { WorkflowList } from '@/components/site/WorkflowList'
 import { getWorkflows } from '@/lib/workflows'
 
 export const metadata: Metadata = {
@@ -10,14 +10,17 @@ export const metadata: Metadata = {
   alternates: { canonical: '/workflows' },
 }
 
-export default async function WorkflowsPage() {
+type Props = { searchParams: Promise<{ 'chu-de'?: string }> }
+
+export default async function WorkflowsPage({ searchParams }: Props) {
+  const { 'chu-de': topic } = await searchParams
   const workflows = await getWorkflows()
 
   return (
     <div className="flex flex-col gap-8 pt-8">
       <h1 className="text-4xl font-bold tracking-tight">Workflows</h1>
       {workflows.length > 0 ? (
-        <WorkflowGrid workflows={workflows} />
+        <WorkflowList workflows={workflows} selected={topic} path="/workflows" />
       ) : (
         <p className="text-neutral-600">
           Đang chuẩn bị.{' '}

@@ -14,7 +14,7 @@ export function WorkflowGrid({ workflows }: { workflows: Workflow[] }) {
           <li key={workflow.id}>
             <Link
               href={`/workflows/${workflow.slug}`}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 hover:border-neutral-900"
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 hover:border-neutral-900 home-dark:border-white/10 home-dark:bg-white/[0.03] home-dark:hover:border-white/50"
             >
               {cover && (
                 <Image
@@ -25,8 +25,13 @@ export function WorkflowGrid({ workflows }: { workflows: Workflow[] }) {
                 />
               )}
               <div className="flex flex-1 flex-col gap-2 p-5">
+                {typeof workflow.topic === 'object' && workflow.topic && (
+                  <p className="text-xs font-medium tracking-wide text-neutral-500 uppercase">
+                    {workflow.topic.name}
+                  </p>
+                )}
                 <h3 className="text-lg font-bold">{workflow.title}</h3>
-                <p className="flex-1 text-neutral-600">{workflow.summary}</p>
+                <p className="flex-1 text-neutral-600 home-dark:text-neutral-400">{workflow.summary}</p>
                 <p className="font-medium">{formatPrice(workflow.price)}</p>
               </div>
             </Link>
