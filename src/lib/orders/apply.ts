@@ -7,12 +7,14 @@ import type { Transfer } from './sepay'
 
 const digits = (value: string) => value.replace(/\D/g, '')
 
+export type Applied = { result: Transaction['result'] | 'duplicate'; orderId?: number }
+
 async function record(
   payload: Payload,
   req: Partial<PayloadRequest>,
   transfer: Transfer,
   accountNumber: string,
-): Promise<Transaction['result']> {
+): Promise<Applied> {
   const code = findOrderCode(transfer.code) ?? findOrderCode(transfer.content)
   const order = code
     ? (await payload.find({ collection: 'orders', where: { code: { equals: code } }, limit: 1, depth: 0, req }))
@@ -52,7 +54,7 @@ async function record(
       req,
     })
   }
-  return result
+  return { result, orderId: order?.id }
 }
 
 const seen = async (payload: Payload, sepayId: string) =>
@@ -67,8 +69,8 @@ export async function applyTransfer(
   payload: Payload,
   transfer: Transfer,
   accountNumber: string,
-): Promise<Transaction['result'] | 'duplicate'> {
-  if (await seen(payload, transfer.sepayId)) return 'duplicate'
+): Promise<Applied> {
+  if (await seen(payload, transfer.sepayId)) return { result: 'duplicate' }
 
   const transactionID = (await payload.db.beginTransaction()) ?? undefined
   try {
@@ -78,7 +80,7 @@ export async function applyTransfer(
   } catch (error) {
     if (transactionID) await payload.db.rollbackTransaction(transactionID)
     // Two deliveries at once: the unique index let only one of them through.
-    if (await seen(payload, transfer.sepayId)) return 'duplicate'
+    if (await seen(payload, transfer.sepayId)) return { result: 'duplicate' }
     throw error
   }
 }

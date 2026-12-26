@@ -195,6 +195,9 @@ export interface Workflow {
    * Để trống: tự tạo từ tên.
    */
   slug: string;
+  fileKey?: string | null;
+  fileName?: string | null;
+  fileSize?: number | null;
   published?: boolean | null;
   featured?: boolean | null;
   order?: number | null;
@@ -333,6 +336,7 @@ export interface Order {
   workflow?: (number | null) | Workflow;
   workflowTitle: string;
   paidAt?: string | null;
+  emailedAt?: string | null;
   note?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -504,6 +508,9 @@ export interface MediaSelect<T extends boolean = true> {
 export interface WorkflowsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  fileKey?: T;
+  fileName?: T;
+  fileSize?: T;
   published?: T;
   featured?: T;
   order?: T;
@@ -595,6 +602,7 @@ export interface OrdersSelect<T extends boolean = true> {
   workflow?: T;
   workflowTitle?: T;
   paidAt?: T;
+  emailedAt?: T;
   note?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -30,6 +30,11 @@ export default async function OrderPage({ params }: Props) {
   const order = docs[0]
   if (!order) notFound()
   const payment = await paymentConfig(payload)
+  const workflowId = typeof order.workflow === 'object' ? order.workflow?.id : order.workflow
+  const workflow = workflowId
+    ? await payload.findByID({ collection: 'workflows', id: workflowId, depth: 0, disableErrors: true })
+    : null
+  const hasFile = Boolean(workflow?.fileKey)
 
   return (
     <Section className="flex max-w-2xl flex-col items-start gap-5">
@@ -38,7 +43,17 @@ export default async function OrderPage({ params }: Props) {
       <p className="font-mono text-2xl font-medium">{formatPrice(order.amount)}</p>
 
       {order.status === 'paid' && (
-        <p role="status">Đã nhận thanh toán. Liên kết tải sẽ hiện trong tài khoản của bạn.</p>
+        <>
+          <p role="status">Đã nhận thanh toán. Bạn có thể tải tệp bất cứ lúc nào tại trang này.</p>
+          {hasFile ? (
+            // A plain link: the download route must not be prefetched.
+            <a href={`/api/download/${order.code}`} className="btn btn-gold">
+              Tải về (.zip)
+            </a>
+          ) : (
+            <p className="text-muted">Tệp đang được chuẩn bị. Chúng tôi sẽ liên hệ qua email.</p>
+          )}
+        </>
       )}
       {order.status === 'review' && (
         <p role="status">

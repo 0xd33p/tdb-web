@@ -42,6 +42,11 @@ export const Workflows: CollectionConfig = {
         beforeValidate: [({ value, data }) => slugify(value || data?.title || '') || value],
       },
     },
+    { name: 'file', type: 'ui', admin: { components: { Field: '/components/admin/WorkflowFile#WorkflowFile' } } },
+    // Written only by the upload route: form saves cannot overwrite them.
+    { name: 'fileKey', type: 'text', access: { update: () => false, create: () => false }, admin: { hidden: true } },
+    { name: 'fileName', type: 'text', access: { update: () => false, create: () => false }, admin: { hidden: true } },
+    { name: 'fileSize', type: 'number', access: { update: () => false, create: () => false }, admin: { hidden: true } },
     {
       name: 'published',
       label: 'Hiển thị công khai',

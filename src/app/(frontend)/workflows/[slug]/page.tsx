@@ -37,7 +37,9 @@ export default async function WorkflowPage({ params }: Props) {
 
   const cover = photo(workflow.cover)
   const base = baseUrl((await getSite()).siteUrl)
-  const salesOpen = Boolean((await paymentConfig(await getPayload({ config })))?.salesOpen)
+  const salesOpen =
+    Boolean(workflow.fileKey) &&
+    Boolean((await paymentConfig(await getPayload({ config })))?.salesOpen)
   const facts = [
     ['Đầu vào', workflow.input],
     ['Đầu ra', workflow.output],

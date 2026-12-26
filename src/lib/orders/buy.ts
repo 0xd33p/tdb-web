@@ -18,7 +18,7 @@ export async function buy(slug: string) {
   const customer = await currentCustomer()
   if (!customer) redirect(`/tai-khoan?next=${encodeURIComponent(page)}`)
   const settings = await paymentConfig(payload)
-  if (!settings?.salesOpen || workflow.price <= 0) redirect(page)
+  if (!settings?.salesOpen || workflow.price <= 0 || !workflow.fileKey) redirect(page)
 
   const order = await orderFor(payload, customer, workflow)
   redirect(`/don-hang/${order.code}`)

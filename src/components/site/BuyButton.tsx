@@ -20,7 +20,7 @@ export async function BuyButton({ workflow }: { workflow: Workflow }) {
     )
   }
 
-  if (!(await paymentConfig(payload))?.salesOpen || workflow.price <= 0) {
+  if (!(await paymentConfig(payload))?.salesOpen || workflow.price <= 0 || !workflow.fileKey) {
     return (
       <Link href="/#dang-ky" className="btn btn-gold">
         Sắp mở bán: nhận thông báo

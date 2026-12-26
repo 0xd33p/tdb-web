@@ -33,5 +33,7 @@ export const emailAdapter: EmailAdapter = ({ payload }) => ({
       html: message.html ? String(message.html) : undefined,
       text: message.text ? String(message.text) : undefined,
     })
+    // Callers use a defined result to tell "sent" from "skipped".
+    return true
   },
 })
