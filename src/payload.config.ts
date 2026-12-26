@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url'
 import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
 import { Subscribers } from './collections/Subscribers'
+import { Workflows } from './collections/Workflows'
 import { Integrations } from './globals/Integrations'
 import { SiteSettings } from './globals/SiteSettings'
 import { emailAdapter } from './lib/email'
@@ -32,7 +33,7 @@ export default buildConfig({
     },
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
-  collections: [Admins, Media, Subscribers],
+  collections: [Admins, Media, Workflows, Subscribers],
   globals: [SiteSettings, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),

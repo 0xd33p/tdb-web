@@ -1,6 +1,7 @@
 import * as migration_20261226_024327_initial from './20261226_024327_initial';
 import * as migration_20261226_024850_setup from './20261226_024850_setup';
 import * as migration_20261226_041205_home_about from './20261226_041205_home_about';
+import * as migration_20261226_042213_workflows from './20261226_042213_workflows';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261226_041205_home_about.up,
     down: migration_20261226_041205_home_about.down,
-    name: '20261226_041205_home_about'
+    name: '20261226_041205_home_about',
+  },
+  {
+    up: migration_20261226_042213_workflows.up,
+    down: migration_20261226_042213_workflows.down,
+    name: '20261226_042213_workflows'
   },
 ];

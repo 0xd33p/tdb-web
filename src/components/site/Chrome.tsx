@@ -10,7 +10,10 @@ export function Header({ siteName }: { siteName: string }) {
         <Image src="/brand/logo-dark.svg" alt="" width={28} height={28} />
         {siteName}
       </Link>
-      <nav className="text-sm">
+      <nav className="flex gap-5 text-sm">
+        <Link href="/workflows" className="hover:underline">
+          Workflows
+        </Link>
         <Link href="/gioi-thieu" className="hover:underline">
           Giới thiệu
         </Link>

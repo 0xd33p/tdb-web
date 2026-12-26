@@ -70,6 +70,22 @@ describe('Setup Wizard', () => {
     expect((await payload.count({ collection: 'subscribers' })).totalDocs).toBe(1)
   })
 
+  it('shows only published workflows and builds the slug from the title', async () => {
+    const { findWorkflow, getWorkflows } = await import('../../src/lib/workflows')
+    const data = { summary: 'Mô tả', price: 199000 }
+    await payload.create({
+      collection: 'workflows',
+      data: { ...data, title: 'Đổi mới 1% mỗi ngày', slug: '', published: true },
+    })
+    await payload.create({
+      collection: 'workflows',
+      data: { ...data, title: 'Bản nháp', slug: '', featured: true },
+    })
+    expect((await getWorkflows({}, payload)).map((w) => w.slug)).toEqual(['doi-moi-1-moi-ngay'])
+    expect(await getWorkflows({ featured: true }, payload)).toEqual([])
+    expect(await findWorkflow('ban-nhap', payload)).toBeNull()
+  })
+
   it('blocks creating an admin outside /setup', async () => {
     await expect(
       payload.create({

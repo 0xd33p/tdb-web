@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { youtubeId } from '../lib/youtube'
+import { demoVideos } from '../fields/demoVideos'
 
 const adminOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
 
@@ -27,25 +27,7 @@ export const SiteSettings: GlobalConfig = {
     { name: 'headline', label: 'Câu định vị (trang chủ)', type: 'text' },
     { name: 'intro', label: 'Đoạn dẫn (trang chủ)', type: 'textarea' },
     { name: 'bio', label: 'Tiểu sử (trang Giới thiệu)', type: 'richText' },
-    {
-      name: 'demoVideos',
-      label: 'Video demo (YouTube)',
-      type: 'array',
-      maxRows: 6,
-      labels: { singular: 'Video', plural: 'Video' },
-      fields: [
-        { name: 'title', label: 'Tiêu đề', type: 'text', required: true },
-        {
-          name: 'url',
-          label: 'Link YouTube',
-          type: 'text',
-          required: true,
-          validate: (value: unknown) =>
-            (typeof value === 'string' && youtubeId(value) !== null) ||
-            'Dán link video YouTube (watch, youtu.be hoặc shorts).',
-        },
-      ],
-    },
+    demoVideos,
     { name: 'youtube', type: 'text' },
     { name: 'tiktok', type: 'text' },
     { name: 'facebook', type: 'text' },

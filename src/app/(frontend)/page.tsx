@@ -2,16 +2,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { SubscribeForm } from '@/components/site/SubscribeForm'
+import { hasVideos, Videos } from '@/components/site/Videos'
+import { WorkflowGrid } from '@/components/site/WorkflowGrid'
 import { getSite, photo } from '@/lib/site'
-import { isShort, youtubeId } from '@/lib/youtube'
+import { getWorkflows } from '@/lib/workflows'
 
 export default async function HomePage() {
   const site = await getSite()
   const hero = photo(site.heroPhoto)
-  const videos = (site.demoVideos ?? []).flatMap((video) => {
-    const id = youtubeId(video.url)
-    return id ? [{ ...video, videoId: id, short: isShort(video.url) }] : []
-  })
+  const featured = await getWorkflows({ featured: true })
 
   return (
     <div className="flex flex-col gap-20">
@@ -41,26 +40,26 @@ export default async function HomePage() {
         )}
       </section>
 
-      {videos.length > 0 && (
+      {featured.length > 0 && (
+        <section aria-labelledby="featured" className="flex flex-col gap-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="featured" className="text-2xl font-bold">
+              Workflow nổi bật
+            </h2>
+            <Link href="/workflows" className="text-sm underline">
+              Xem tất cả
+            </Link>
+          </div>
+          <WorkflowGrid workflows={featured} />
+        </section>
+      )}
+
+      {hasVideos(site.demoVideos) && (
         <section aria-labelledby="demo" className="flex flex-col gap-6">
           <h2 id="demo" className="text-2xl font-bold">
             Video làm bằng workflow
           </h2>
-          <ul className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {videos.map((video) => (
-              <li key={video.id ?? video.videoId} className="flex flex-col gap-2">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${video.videoId}`}
-                  title={video.title}
-                  loading="lazy"
-                  allow="encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  className={`w-full rounded-xl bg-neutral-100 ${video.short ? 'aspect-9/16' : 'aspect-video'}`}
-                />
-                <p className="font-medium">{video.title}</p>
-              </li>
-            ))}
-          </ul>
+          <Videos videos={site.demoVideos} />
         </section>
       )}
 
