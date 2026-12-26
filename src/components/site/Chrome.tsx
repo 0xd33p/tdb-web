@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { photos } from '@/lib/photos'
+import { policies } from '@/lib/policies'
 
 import { NavLinks } from './NavLinks'
 
@@ -67,6 +68,15 @@ export function Footer({ siteName, social }: { siteName: string; social: Social 
         <p className="text-muted">
           © {new Date().getFullYear()} {siteName}
         </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-muted">
+          {Object.values(policies).map(({ path, title }) => (
+            <li key={path}>
+              <Link href={path} className="hover:underline">
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <FooterLinks title="Trang">
         {pages.map(([label, href]) => (

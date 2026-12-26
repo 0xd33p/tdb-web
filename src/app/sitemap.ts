@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { policies } from '@/lib/policies'
 import { getPosts } from '@/lib/posts'
 import { baseUrl } from '@/lib/seo'
 import { isInstalled } from '@/lib/setup/installed'
@@ -14,7 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [workflows, posts] = await Promise.all([getWorkflows(), getPosts()])
 
   return [
-    ...['/', '/gioi-thieu', '/workflows', '/blog'].map((path) => ({ url: `${base}${path}` })),
+    ...['/', '/gioi-thieu', '/workflows', '/blog', ...Object.values(policies).map((p) => p.path)].map(
+      (path) => ({ url: `${base}${path}` }),
+    ),
     ...workflows.map((w) => ({ url: `${base}/workflows/${w.slug}`, lastModified: w.updatedAt })),
     ...posts.map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: p.updatedAt })),
   ]

@@ -1,5 +1,6 @@
 import config from '@payload-config'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 
 import { Section } from '@/components/site/Section'
@@ -57,6 +58,17 @@ export default async function AccountPage({ searchParams }: Props) {
           >
             Đăng nhập với Google
           </a>
+          <p className="text-sm text-muted">
+            Đăng nhập nghĩa là bạn đồng ý với{' '}
+            <Link href="/dieu-khoan" className="underline">
+              điều khoản sử dụng
+            </Link>{' '}
+            và{' '}
+            <Link href="/chinh-sach-bao-mat" className="underline">
+              chính sách bảo mật
+            </Link>
+            .
+          </p>
         </>
       ) : (
         <p className="text-muted">Đăng nhập sẽ mở cùng lúc với việc bán workflow.</p>

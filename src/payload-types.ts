@@ -99,10 +99,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    policies: Policy;
     integrations: Integration;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    policies: PoliciesSelect<false> | PoliciesSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
   };
   locale: null;
@@ -620,6 +622,71 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "policies".
+ */
+export interface Policy {
+  id: number;
+  sellerName?: string | null;
+  contactEmail?: string | null;
+  /**
+   * Để trống thì web hiện bản soạn sẵn. Nhập vào đây để thay toàn bộ.
+   */
+  privacy?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Để trống thì web hiện bản soạn sẵn. Nhập vào đây để thay toàn bộ.
+   */
+  terms?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Để trống thì web hiện bản soạn sẵn. Nhập vào đây để thay toàn bộ.
+   */
+  refund?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "integrations".
  */
 export interface Integration {
@@ -687,6 +754,20 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   umamiScriptUrl?: T;
   umamiWebsiteId?: T;
   setupCompletedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "policies_select".
+ */
+export interface PoliciesSelect<T extends boolean = true> {
+  sellerName?: T;
+  contactEmail?: T;
+  privacy?: T;
+  terms?: T;
+  refund?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

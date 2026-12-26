@@ -13,6 +13,7 @@ import { Subscribers } from './collections/Subscribers'
 import { Topics } from './collections/Topics'
 import { Workflows } from './collections/Workflows'
 import { Integrations } from './globals/Integrations'
+import { Policies } from './globals/Policies'
 import { SiteSettings } from './globals/SiteSettings'
 import { emailAdapter } from './lib/email'
 import { requireEnv } from './lib/env'
@@ -37,7 +38,7 @@ export default buildConfig({
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
   collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers],
-  globals: [SiteSettings, Integrations],
+  globals: [SiteSettings, Policies, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   graphQL: { disable: true },
