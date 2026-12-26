@@ -2,7 +2,7 @@ import type { TextField } from 'payload'
 
 import { encrypt } from '../lib/crypto'
 
-/** Trường bí mật: lưu dạng mã hoá, trong /admin chỉ thấy chuỗi "enc:v1:...". */
+/** Secret field: stored encrypted; /admin only shows the "enc:v1:..." string. */
 export const secret = (name: string, label: string): TextField => ({
   name,
   label,

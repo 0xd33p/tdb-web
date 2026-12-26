@@ -1,4 +1,4 @@
-# Chỉ dùng cho máy dev. Production dùng Postgres do Coolify quản lý.
+# Development only. Production uses the Postgres managed by Coolify.
 services:
   postgres:
     image: postgres:17-alpine

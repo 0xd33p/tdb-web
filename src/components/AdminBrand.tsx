@@ -1,4 +1,4 @@
-/** Logo trong trang quản trị, tự đổi theo giao diện sáng/tối (xem custom.scss). */
+/** Admin panel logo, switches with the light/dark theme (see custom.scss). */
 function Mark({ size }: { size: number }) {
   return (
     <>

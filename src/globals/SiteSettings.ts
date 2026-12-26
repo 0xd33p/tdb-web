@@ -17,7 +17,7 @@ export const SiteSettings: GlobalConfig = {
     { name: 'umamiScriptUrl', label: 'Umami: URL script', type: 'text' },
     { name: 'umamiWebsiteId', label: 'Umami: Website ID', type: 'text' },
     {
-      // Có giá trị = đã cài xong, /setup bị khoá. Không sửa được qua /admin hay API.
+      // Set = installed and /setup is locked. Not editable through /admin or the API.
       name: 'setupCompletedAt',
       type: 'date',
       access: { update: () => false },

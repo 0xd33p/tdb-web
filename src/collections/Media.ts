@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-/** Ảnh công khai của trang. File bán KHÔNG lưu ở đây (xem DIN-33). */
+/** Public site images. Paid files are NOT stored here (see DIN-33). */
 export const Media: CollectionConfig = {
   slug: 'media',
   access: { read: () => true },

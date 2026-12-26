@@ -16,11 +16,11 @@ import { migrations } from './migrations'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default buildConfig({
-  // Đặt ở production để link đặt lại mật khẩu không phụ thuộc header Host của request.
+  // Set in production so password reset links do not depend on the request Host header.
   serverURL: process.env.SERVER_URL || '',
   admin: {
     user: Admins.slug,
-    // Không gọi Gravatar, tránh lộ hash email admin ra dịch vụ ngoài.
+    // No Gravatar, so the admin email hash is not sent to a third party.
     avatar: 'default',
     importMap: { baseDir: dirname },
     components: {
@@ -39,10 +39,10 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: requireEnv('DATABASE_URL') },
-    // Schema chỉ thay đổi qua migration, kể cả khi dev.
+    // Schema changes only through migrations, in development too.
     push: false,
     migrationDir: path.resolve(dirname, 'migrations'),
-    // Production tự chạy migration khi khởi động, nên CSDL trống cũng cài được.
+    // Production runs migrations on start, so an empty database can be installed.
     prodMigrations: migrations,
   }),
   email: emailAdapter,

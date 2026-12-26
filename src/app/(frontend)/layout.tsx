@@ -6,7 +6,7 @@ import { isInstalled } from '@/lib/setup/installed'
 
 import './styles.css'
 
-// Phụ thuộc CSDL nên không dựng tĩnh lúc build.
+// Depends on the database, so it cannot be prerendered at build time.
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {

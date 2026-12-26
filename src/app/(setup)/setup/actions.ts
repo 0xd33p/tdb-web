@@ -14,7 +14,7 @@ export type Result = { ok: boolean; message: string }
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
-// Server action gọi được từ bên ngoài, nên action nào cũng tự kiểm tra khoá và trạng thái.
+// Server actions are publicly callable, so each one checks the token and install state itself.
 async function guard(form: FormData) {
   const payload = await getPayload({ config })
   if (await isInstalled(payload)) throw new Error('Trang đã được cài đặt.')

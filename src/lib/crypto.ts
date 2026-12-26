@@ -6,7 +6,7 @@ const PREFIX = 'enc:v1:'
 
 const key = () => createHash('sha256').update(`settings:${requireEnv('PAYLOAD_SECRET')}`).digest()
 
-/** AES-256-GCM. Giá trị rỗng hoặc đã mã hoá thì giữ nguyên. */
+/** AES-256-GCM. Empty or already encrypted values are returned unchanged. */
 export function encrypt(value: string): string {
   if (!value || value.startsWith(PREFIX)) return value
   const iv = randomBytes(12)

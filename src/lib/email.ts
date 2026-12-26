@@ -5,8 +5,8 @@ import { decrypt } from './crypto'
 import { sendViaResend } from './services'
 
 /**
- * Thứ tự: SMTP_HOST (dev, Mailpit) → Resend (cấu hình trong CSDL) → chỉ ghi log.
- * Có SMTP_HOST thì không bao giờ gửi thư thật.
+ * Order: SMTP_HOST (dev, Mailpit) → Resend (configured in the database) → log only.
+ * With SMTP_HOST set, no real email is ever sent from here.
  */
 export const emailAdapter: EmailAdapter = ({ payload }) => ({
   name: 'tdb',
@@ -23,7 +23,7 @@ export const emailAdapter: EmailAdapter = ({ payload }) => ({
     const cfg = await payload.findGlobal({ slug: 'integrations' })
     const apiKey = decrypt(cfg.resendApiKey)
     if (!apiKey || !cfg.emailFrom) {
-      payload.logger.warn(`Chưa cấu hình email, bỏ qua thư "${message.subject}"`)
+      payload.logger.warn(`Email is not configured, skipping "${message.subject}"`)
       return
     }
     await sendViaResend(apiKey, {

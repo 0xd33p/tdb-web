@@ -29,7 +29,7 @@ const isUrl = (value: string) => {
   }
 }
 
-/** Trả về danh sách lỗi; rỗng là hợp lệ. */
+/** Returns user-facing error messages; an empty list means valid. */
 export function validate(input: SetupInput): string[] {
   const errors: string[] = []
   if (!EMAIL.test(input.adminEmail)) errors.push('Email admin không hợp lệ.')

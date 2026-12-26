@@ -1,6 +1,6 @@
-/** Đọc biến môi trường bắt buộc; thiếu thì dừng ngay với thông báo rõ ràng. */
+/** Reads a required environment variable and fails fast when it is missing. */
 export function requireEnv(name: string): string {
   const value = process.env[name]
-  if (!value) throw new Error(`Thiếu biến môi trường ${name} (xem .env.example)`)
+  if (!value) throw new Error(`Missing environment variable ${name} (see .env.example)`)
   return value
 }

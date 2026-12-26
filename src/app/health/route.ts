@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 
 export const dynamic = 'force-dynamic'
 
-/** Dùng cho healthcheck của Docker/Coolify: 200 khi app và CSDL đều trả lời. */
+/** Docker/Coolify healthcheck: 200 when both the app and the database respond. */
 export async function GET() {
   try {
     const payload = await getPayload({ config })

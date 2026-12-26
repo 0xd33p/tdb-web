@@ -68,7 +68,7 @@ export function Wizard() {
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    // Chỉ kiểm tra ô của bước đang mở; server kiểm tra lại toàn bộ khi hoàn tất.
+    // Validate only the visible step; the server validates everything again on submit.
     const inputs = form.current!.querySelectorAll<HTMLInputElement>(`[data-step="${step}"] input`)
     if ([...inputs].some((input) => !input.reportValidity())) return
 

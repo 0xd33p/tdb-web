@@ -7,7 +7,7 @@ export type Avatar = { data: Buffer; name: string; mimetype: string; size: numbe
 
 let running = false
 
-/** Tạo admin và lưu cấu hình trong một transaction: hoặc xong hết, hoặc không có gì. */
+/** Creates the admin and saves settings in one transaction: all or nothing. */
 export async function install(payload: Payload, input: SetupInput, avatar?: Avatar): Promise<void> {
   if (running) throw new Error('Đang cài đặt, chờ một chút.')
   running = true
@@ -17,7 +17,7 @@ export async function install(payload: Payload, input: SetupInput, avatar?: Avat
     req = await createLocalReq({ context: { fromSetup: true } }, payload)
     await initTransaction(req)
 
-    // Admin còn sót khi chưa cài xong (ví dụ tạo bằng tay) thì không ghi đè.
+    // Never overwrite an admin left over from an unfinished install (e.g. created by hand).
     const { totalDocs } = await payload.count({ collection: 'admins', req })
     if (totalDocs > 0) throw new Error('CSDL đã có admin. Dùng CSDL trống để cài mới.')
 

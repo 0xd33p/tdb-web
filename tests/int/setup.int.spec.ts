@@ -8,10 +8,10 @@ import { decrypt } from '../../src/lib/crypto'
 import { validate, type SetupInput } from '../../src/lib/setup/input'
 import { tokenError } from '../../src/lib/setup/token'
 
-// Test XOÁ SẠCH CSDL, nên chỉ chạy trên CSDL riêng có tên kết thúc bằng _test.
+// These tests WIPE the database, so they only run against a separate *_test database.
 const url = process.env.TEST_DATABASE_URL
 if (!url || !new URL(url).pathname.endsWith('_test')) {
-  throw new Error('Đặt TEST_DATABASE_URL trỏ tới CSDL có tên kết thúc bằng _test')
+  throw new Error('Set TEST_DATABASE_URL to a database whose name ends with _test')
 }
 process.env.DATABASE_URL = url
 
@@ -62,7 +62,7 @@ describe('Setup Wizard', () => {
 
   const countAdmins = async () => (await payload.count({ collection: 'admins' })).totalDocs
 
-  it('không cho tạo admin ngoài /setup', async () => {
+  it('blocks creating an admin outside /setup', async () => {
     await expect(
       payload.create({
         collection: 'admins',
@@ -72,14 +72,14 @@ describe('Setup Wizard', () => {
     expect(await countAdmins()).toBe(0)
   })
 
-  it('lỗi giữa chừng thì không để lại gì', async () => {
+  it('leaves nothing behind when a step fails', async () => {
     const { install } = await import('../../src/lib/setup/install')
     const broken = { data: Buffer.from('not an image'), name: 'a.png', mimetype: 'image/png', size: 12 }
     await expect(install(payload, input, broken)).rejects.toThrow()
     expect(await countAdmins()).toBe(0)
   })
 
-  it('cài đặt, mã hoá khoá bí mật và tự khoá', async () => {
+  it('installs, encrypts secrets and locks itself', async () => {
     const { install } = await import('../../src/lib/setup/install')
     await install(payload, input)
 
@@ -95,7 +95,7 @@ describe('Setup Wizard', () => {
     expect(await countAdmins()).toBe(1)
   })
 
-  it('admin không mở lại được /setup bằng cách xoá mốc cài đặt', async () => {
+  it('does not let an admin reopen /setup by clearing the install timestamp', async () => {
     const { docs } = await payload.find({ collection: 'admins' })
     await payload.updateGlobal({
       slug: 'site-settings',
@@ -106,7 +106,7 @@ describe('Setup Wizard', () => {
     expect((await payload.findGlobal({ slug: 'site-settings' })).setupCompletedAt).toBeTruthy()
   })
 
-  it('không xoá được admin cuối cùng, khách không đọc được khoá', async () => {
+  it('keeps the last admin and hides secrets from visitors', async () => {
     const { docs } = await payload.find({ collection: 'admins' })
     await expect(payload.delete({ collection: 'admins', id: docs[0].id })).rejects.toThrow()
     await expect(
@@ -114,7 +114,7 @@ describe('Setup Wizard', () => {
     ).rejects.toThrow()
   })
 
-  it('kiểm tra đầu vào và SETUP_TOKEN', () => {
+  it('validates input and SETUP_TOKEN', () => {
     expect(validate(input)).toEqual([])
     expect(validate({ ...input, adminPassword: 'ngan', r2Bucket: 'x' }).length).toBeGreaterThan(1)
 

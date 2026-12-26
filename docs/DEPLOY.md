@@ -1,78 +1,92 @@
-# Deploy lên VPS bằng Coolify
+# Deploying to a VPS with Coolify
 
 ```text
-push main → GitHub Actions (test, build) → ghcr.io/0xd33p/tdb-web → Coolify kéo về
+push to main → GitHub Actions (test, build) → ghcr.io/0xd33p/tdb-web → Coolify pulls
 ```
 
-VPS đề xuất: 2 vCPU, 4 GB RAM, đã cài Coolify. VPS không build gì cả.
+Recommended VPS: 2 vCPU, 4 GB RAM, Ubuntu. Nothing is built on the VPS.
 
-## 1. Image trên GHCR
+## 0. Install Coolify
 
-1. Push lên `main`, đợi tab **Actions** xanh.
-2. Mở GitHub → **Packages** → `tdb-web`. Package mới thường ở chế độ private:
-   - Chuyển sang **public** (image không chứa khoá, mã nguồn vốn đã công khai); hoặc
-   - giữ private và `docker login ghcr.io` trên VPS bằng token chỉ có `read:packages`.
+Reboot first if the upgrade asked for it (`/var/run/reboot-required`), then:
+
+```bash
+curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash
+```
+
+Open `http://<server-ip>:8000` **immediately** and create the Coolify admin account.
+
+In your VPS provider's firewall allow 22, 80, 443, and temporarily 8000, 6001, 6002.
+Once the dashboard works through its own domain, close 8000, 6001 and 6002.
+
+## 1. Image on GHCR
+
+1. Push to `main` and wait for the **Actions** run to pass.
+2. GitHub → **Packages** → `tdb-web`. New packages are usually private:
+   - make it **public** (the image holds no secrets and the source is public); or
+   - keep it private and `docker login ghcr.io` on the VPS with a `read:packages` token.
 
 ## 2. PostgreSQL
 
-Coolify → **New → Database → PostgreSQL 17**. Không mở cổng ra internet.
-Sao chép **Internal URL**.
+Coolify → **New → Database → PostgreSQL 17**. Do not expose it to the internet.
+Copy the **Internal URL**.
 
-## 3. Ứng dụng
+## 3. Application
 
-Coolify → **New → Docker Image** → `ghcr.io/0xd33p/tdb-web:latest`, cùng project với CSDL.
+Coolify → **New → Docker Image** → `ghcr.io/0xd33p/tdb-web:latest`, same project as the database.
 
-| Mục | Giá trị |
+| Setting | Value |
 |---|---|
 | Ports Exposes | `3000` |
 | Domain | `https://thedeepbuild.com` |
-| Persistent Storage | volume mount vào `/app/media` |
-| Health check | `/health`, cổng `3000` |
+| Persistent Storage | volume mounted at `/app/media` |
+| Health check | `/health`, port `3000` |
 
 Environment variables:
 
 ```bash
 APP_ENV=production
 SERVER_URL=https://thedeepbuild.com
-DATABASE_URL=<Internal URL ở bước 2>
+DATABASE_URL=<internal URL from step 2>
 PAYLOAD_SECRET=<openssl rand -hex 32>
 SETUP_TOKEN=<openssl rand -hex 32>
 ```
 
-Không đặt `SMTP_HOST`. Lưu `PAYLOAD_SECRET` vào trình quản lý mật khẩu.
+Do not set `SMTP_HOST`. Keep `PAYLOAD_SECRET` in a password manager.
 
 ## 4. DNS (Cloudflare)
 
-1. Bản ghi `A` cho `@` trỏ về IP VPS, tạm **DNS only**.
-2. Deploy, đợi HTTPS có chứng chỉ.
-3. Bật **Proxied**, đặt SSL/TLS là **Full (strict)**.
+1. `A` record for `@` pointing to the VPS IP, **DNS only** for now.
+2. Deploy and wait for the HTTPS certificate.
+3. Switch to **Proxied** and set SSL/TLS to **Full (strict)**.
 
-`SERVER_URL` phải đúng địa chỉ bạn mở `/admin` (không lẫn `www`), nếu không đăng nhập sẽ lỗi.
+`SERVER_URL` must match the address you use for `/admin` (mind `www`), or sign-in fails.
 
-## 5. Chạy Setup Wizard
+## 5. Run the Setup Wizard
 
-Mở `https://thedeepbuild.com/setup` **ngay sau lần deploy đầu**, nhập `SETUP_TOKEN`.
+Open `https://thedeepbuild.com/setup` **right after the first deploy** and enter `SETUP_TOKEN`.
 
-## 6. Tự động deploy
+## 6. Automatic deploys
 
-Coolify: **Keys & Tokens → API Tokens**, tạo token quyền **Deploy**; lấy **Deploy Webhook**
-trong mục Webhooks của ứng dụng. GitHub → Settings → Secrets and variables → Actions:
+Coolify: **Keys & Tokens → API Tokens**, create a token with **Deploy** permission; copy the
+**Deploy Webhook** from the application's Webhooks section. In GitHub → Settings →
+Secrets and variables → Actions add:
 
-| Secret | Giá trị |
+| Secret | Value |
 |---|---|
-| `COOLIFY_WEBHOOK` | URL deploy webhook (phải là HTTPS) |
+| `COOLIFY_WEBHOOK` | Deploy webhook URL (must be HTTPS) |
 | `COOLIFY_TOKEN` | API token |
 
-## 7. Backup
+## 7. Backups
 
-1. Cloudflare: tạo bucket R2 **riêng cho backup** và access key chỉ cho bucket đó.
-2. Coolify → **S3 Storages**: thêm R2, bấm kiểm tra.
-3. Database → **Backups**: lịch `30 3 * * *`, lưu lên S3, giữ 14 bản.
-4. **Thử khôi phục** vào một CSDL tạm (Import backup), kiểm tra bảng `admins` có dữ liệu.
+1. Cloudflare: create an R2 bucket **for backups only** and a key limited to it.
+2. Coolify → **S3 Storages**: add R2 and validate.
+3. Database → **Backups**: schedule `30 3 * * *`, upload to S3, keep 14.
+4. **Test a restore** into a throwaway database and check that `admins` has rows.
 
-Backup CSDL **không** gồm ảnh trong `/app/media`. Sao lưu riêng volume đó, hoặc giữ ảnh gốc.
+Database backups do **not** include `/app/media`. Back up that volume separately.
 
-## Quay lại bản cũ
+## Rolling back
 
-Đổi tag image trong Coolify từ `latest` sang mã commit cũ rồi Redeploy.
-Migration không tự lùi: nếu bản mới đã đổi schema, khôi phục CSDL từ backup.
+Change the image tag from `latest` to an earlier commit SHA and redeploy. Migrations do not
+roll back automatically: if the newer version changed the schema, restore the database backup.

@@ -21,8 +21,8 @@ type Args = {
 export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
   generatePageMetadata({ config, params, searchParams })
 
-// Sửa tay so với template: chưa cài đặt thì chuyển sang /setup.
-// Lớp chặn thật nằm ở hook của collection Admins.
+// Edited from the template: redirect to /setup until installed.
+// The real enforcement is the hook on the Admins collection.
 const Page = async ({ params, searchParams }: Args) => {
   if (!(await isInstalled())) redirect('/setup')
   return RootPage({ config, params, searchParams, importMap })

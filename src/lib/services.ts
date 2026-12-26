@@ -23,7 +23,7 @@ export type R2Config = {
   secretAccessKey: string
 }
 
-/** Ghi rồi xoá một file nhỏ để chắc khoá có quyền ghi vào bucket. */
+/** Writes then deletes a small object to prove the key can write to the bucket. */
 export async function checkR2(cfg: R2Config): Promise<void> {
   if (!/^[a-f0-9]{32}$/i.test(cfg.accountId)) {
     throw new Error('Account ID của R2 phải gồm 32 ký tự hex.')

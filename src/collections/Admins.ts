@@ -1,6 +1,6 @@
 import { APIError, type CollectionConfig } from 'payload'
 
-/** Chỉ dành cho quản trị. Tài khoản khách sẽ là collection riêng (DIN-31). */
+/** Administrators only. Customer accounts will be a separate collection (DIN-31). */
 export const Admins: CollectionConfig = {
   slug: 'admins',
   admin: { useAsTitle: 'email' },
@@ -9,8 +9,8 @@ export const Admins: CollectionConfig = {
   hooks: {
     beforeChange: [
       ({ data, operation, req }) => {
-        // Chặn màn hình "tạo admin đầu tiên" của Payload: admin đầu tiên chỉ tạo qua /setup.
-        // context chỉ đặt được từ code phía server, request HTTP không giả được.
+        // Blocks Payload's create-first-user screen: the first admin is created via /setup only.
+        // context can only be set by server code; HTTP requests cannot forge it.
         if (operation === 'create' && !req.user && !req.context.fromSetup) {
           throw new APIError('Tạo tài khoản quản trị qua /setup.', 403, undefined, true)
         }
