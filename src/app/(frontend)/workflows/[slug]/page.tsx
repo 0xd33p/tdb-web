@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/site/JsonLd'
+import { Section } from '@/components/site/Section'
 import { hasVideos, Videos } from '@/components/site/Videos'
 import { formatPrice } from '@/lib/price'
 import { baseUrl } from '@/lib/seo'
@@ -42,7 +43,7 @@ export default async function WorkflowPage({ params }: Props) {
   ].filter((fact): fact is [string, string] => Boolean(fact[1]))
 
   return (
-    <article className="flex flex-col gap-14 pt-8">
+    <article>
       <JsonLd
         data={{
           '@type': 'Product',
@@ -71,16 +72,18 @@ export default async function WorkflowPage({ params }: Props) {
           }}
         />
       )}
-      <header className={`grid items-center gap-8 ${cover ? 'md:grid-cols-2' : ''}`}>
-        <div className="flex max-w-xl flex-col items-start gap-4">
-          <h1 className="text-4xl font-bold tracking-tight text-balance">{workflow.title}</h1>
-          <p className="text-lg text-neutral-600">{workflow.summary}</p>
-          <p className="text-2xl font-bold">{formatPrice(workflow.price)}</p>
+      <header
+        className={`grid items-center gap-10 border-b border-line px-5 py-14 md:px-11 md:py-20 ${cover ? 'md:grid-cols-2' : ''}`}
+      >
+        <div className="flex max-w-xl flex-col items-start gap-5">
+          {typeof workflow.topic === 'object' && workflow.topic && (
+            <p className="eyebrow">{workflow.topic.name}</p>
+          )}
+          <h1 className="display-2">{workflow.title}</h1>
+          <p className="text-lg leading-relaxed text-muted">{workflow.summary}</p>
+          <p className="font-mono text-2xl font-medium">{formatPrice(workflow.price)}</p>
           {/* Checkout arrives with DIN-31..33; until then the button leads to the sign-up form. */}
-          <Link
-            href="/#dang-ky"
-            className="rounded-lg bg-neutral-900 px-5 py-3 font-medium text-white"
-          >
+          <Link href="/#dang-ky" className="btn btn-gold">
             Sắp mở bán: nhận thông báo
           </Link>
         </div>
@@ -89,47 +92,51 @@ export default async function WorkflowPage({ params }: Props) {
             {...cover}
             alt={cover.alt}
             priority
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="w-full rounded-2xl object-cover"
+            sizes="(min-width: 768px) 620px, 100vw"
+            className="w-full rounded-xl border border-line object-cover"
           />
         )}
       </header>
 
       {hasVideos(workflow.demoVideos) && (
-        <section className="flex flex-col gap-5">
-          <h2 className="text-2xl font-bold">Video demo</h2>
+        <Section tone="panel" className="flex flex-col gap-6">
+          <h2 className="display-2">Video demo</h2>
           <Videos videos={workflow.demoVideos} />
-        </section>
+        </Section>
       )}
 
       {workflow.description && (
-        <RichText data={workflow.description} className="rich-text max-w-2xl" />
+        <Section>
+          <RichText data={workflow.description} className="rich-text max-w-3xl" />
+        </Section>
       )}
 
       {facts.length > 0 && (
-        <section className="flex max-w-2xl flex-col gap-5">
-          <h2 className="text-2xl font-bold">Thông tin</h2>
-          <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+        <Section className="grid gap-8 lg:grid-cols-2">
+          <h2 className="display-2">Thông tin</h2>
+          <dl className="divide-y divide-line border-y border-line">
             {facts.map(([label, value]) => (
               <div key={label} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
                 <dt className="font-medium">{label}</dt>
-                <dd className="whitespace-pre-line text-neutral-600">{value}</dd>
+                <dd className="whitespace-pre-line text-muted">{value}</dd>
               </div>
             ))}
           </dl>
-        </section>
+        </Section>
       )}
 
       {Boolean(workflow.faq?.length) && (
-        <section className="flex max-w-2xl flex-col gap-3">
-          <h2 className="text-2xl font-bold">Câu hỏi thường gặp</h2>
-          {workflow.faq?.map((item) => (
-            <details key={item.id} className="border-b border-neutral-200 py-3">
-              <summary className="cursor-pointer font-medium">{item.question}</summary>
-              <p className="pt-2 whitespace-pre-line text-neutral-600">{item.answer}</p>
-            </details>
-          ))}
-        </section>
+        <Section className="grid gap-8 lg:grid-cols-2">
+          <h2 className="display-2">Câu hỏi thường gặp</h2>
+          <div className="divide-y divide-line border-y border-line">
+            {workflow.faq?.map((item) => (
+              <details key={item.id} className="py-4">
+                <summary className="cursor-pointer font-medium">{item.question}</summary>
+                <p className="pt-2 whitespace-pre-line text-muted">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </Section>
       )}
     </article>
   )

@@ -19,7 +19,7 @@ export function Videos({ videos }: { videos?: Video[] | null }) {
               loading="lazy"
               allow="encrypted-media; picture-in-picture"
               allowFullScreen
-              className={`w-full rounded-xl bg-neutral-100 home-dark:bg-white/5 ${isShort(video.url) ? 'aspect-9/16' : 'aspect-video'}`}
+              className={`w-full rounded-xl border border-line bg-panel ${isShort(video.url) ? 'aspect-9/16' : 'aspect-video'}`}
             />
             <p className="font-medium">{video.title}</p>
           </li>

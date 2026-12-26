@@ -39,7 +39,7 @@ export default async function PostPage({ params }: Props) {
   const cover = photo(post.cover)
 
   return (
-    <article className="mx-auto flex max-w-2xl flex-col gap-6 pt-8">
+    <article className="mx-auto flex max-w-3xl flex-col gap-8 px-5 py-14 md:py-20">
       <JsonLd
         data={{
           '@type': 'BlogPosting',
@@ -52,10 +52,10 @@ export default async function PostPage({ params }: Props) {
           author: { '@type': 'Person', name: site.siteName, url: `${base}/gioi-thieu` },
         }}
       />
-      <header className="flex flex-col gap-2">
-        <h1 className="text-4xl font-bold tracking-tight text-balance">{post.title}</h1>
+      <header className="flex flex-col-reverse gap-4">
+        <h1 className="display-2">{post.title}</h1>
         {post.publishedAt && (
-          <time dateTime={post.publishedAt} className="text-sm text-neutral-500">
+          <time dateTime={post.publishedAt} className="eyebrow">
             {formatDate(post.publishedAt)}
           </time>
         )}
@@ -65,8 +65,8 @@ export default async function PostPage({ params }: Props) {
           {...cover}
           alt={cover.alt}
           priority
-          sizes="(min-width: 768px) 672px, 100vw"
-          className="w-full rounded-2xl object-cover"
+          sizes="(min-width: 768px) 728px, 100vw"
+          className="w-full rounded-xl border border-line object-cover"
         />
       )}
       <RichText data={post.content} className="rich-text" />

@@ -1,22 +1,125 @@
 @import 'tailwindcss';
 
-/* Dark look for pages that render a .theme-dark element (currently the home page only). */
-@custom-variant home-dark (body:has(.theme-dark) &);
+/* Site palette: light by default, dark when the visitor's system asks for it. */
+.site {
+  color-scheme: light dark;
+  --backdrop: #eef0f3;
+  --paper: #fcfcfb;
+  --panel: #f1f2f5;
+  --ink: #14161a;
+  --muted: #585c64;
+  --line: #dfe1e6;
+  --edge: #c3c7cf;
+}
 
-body:has(.theme-dark) {
-  background: #0a0c12;
-  color: #f5f5f5;
-  color-scheme: dark;
+@media (prefers-color-scheme: dark) {
+  .site {
+    --backdrop: #08090c;
+    --paper: #101216;
+    --panel: #171a20;
+    --ink: #f2f3f5;
+    --muted: #a3a8b2;
+    --line: #2a2e37;
+    --edge: #434956;
+  }
+}
+
+@theme {
+  --color-gold: #f5c451;
+  --color-gold-hover: #ffd36b;
+  --color-gold-ink: #191510;
+}
+
+@theme inline {
+  --color-backdrop: var(--backdrop);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-label), ui-monospace, monospace;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  font-weight: 700;
+  &:hover {
+    background: var(--color-gold-hover);
+  }
+}
+
+@utility btn-line {
+  border-color: var(--edge);
+  &:hover {
+    background: var(--panel);
+    border-color: var(--ink);
+  }
+}
+
+/* Small monospace label above titles and on cards. */
+@utility eyebrow {
+  font-family: var(--font-label), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Vietnamese stacks two diacritics on capitals, so lines need more room than Latin display type. */
+@utility display-1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility display-2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 
 /* Content written in /admin: restore the spacing that Tailwind's reset removes. */
+.rich-text {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
 .rich-text > * + * {
   margin-top: 1rem;
 }
 .rich-text h2,
 .rich-text h3 {
-  font-size: 1.25rem;
+  margin-top: 2rem;
+  font-size: 1.375rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 .rich-text ul {
   list-style: disc;
@@ -28,4 +131,5 @@ body:has(.theme-dark) {
 }
 .rich-text a {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }

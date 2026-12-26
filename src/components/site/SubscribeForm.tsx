@@ -21,17 +21,17 @@ export function SubscribeForm() {
         required
         autoComplete="email"
         placeholder="ban@example.com"
-        className="min-w-0 flex-1 rounded-lg border border-neutral-300 px-4 py-3 home-dark:border-white/15 home-dark:bg-white/5"
+        className="min-w-0 flex-1 rounded-[9px] border border-edge bg-paper px-4 py-2.5 placeholder:text-muted"
       />
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <button
         disabled={pending}
-        className="rounded-lg bg-neutral-900 px-5 py-3 font-medium text-white disabled:opacity-60 home-dark:bg-white home-dark:text-neutral-950"
+        className="btn btn-gold disabled:opacity-60"
       >
         {pending ? 'Đang gửi…' : 'Đăng ký'}
       </button>
       {state && (
-        <p role="alert" className="text-red-600 sm:self-center">
+        <p role="alert" className="text-red-700 dark:text-red-400 sm:self-center">
           {state.message}
         </p>
       )}

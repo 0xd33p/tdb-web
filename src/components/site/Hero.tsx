@@ -1,48 +1,52 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import bands from '@/assets/hero-bands.webp'
+
 type Props = {
   label: string
   title: string
   text: string
-  portrait: { src: string; alt: string; width: number; height: number } | null
+  portrait: { src: string; alt: string; width: number; height: number }
 }
 
 export function Hero({ label, title, text, portrait }: Props) {
   return (
-    <section className="grid items-center gap-10 pt-8 md:grid-cols-[1.15fr_1fr] md:pt-14">
-      <div className="flex flex-col items-start gap-6">
-        <p className="rounded-full border border-white/15 px-3 py-1 text-xs font-medium tracking-wide text-indigo-300 uppercase">
-          {label}
+    <section className="grid border-b border-line lg:min-h-[45rem] lg:grid-cols-2">
+      <div className="flex flex-col items-start justify-center gap-6 px-5 py-14 md:px-11 lg:pr-0">
+        <p className="eyebrow">{label}</p>
+        <h1 className="display-1">{title}</h1>
+        <p className="max-w-lg text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
+          {text}
         </p>
-        <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          {title}
-        </h1>
-        <p className="max-w-xl text-lg text-neutral-400">{text}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="#workflows" className="rounded-lg bg-white px-5 py-3 font-medium text-neutral-950">
+        <div className="flex flex-wrap gap-2.5 pt-2">
+          <Link href="#workflows" className="btn btn-gold">
             Xem workflow
           </Link>
-          <Link href="#dang-ky" className="rounded-lg border border-white/20 px-5 py-3 font-medium">
-            Nhận thông báo
+          <Link href="#dang-ky" className="btn btn-line">
+            Nhận thông báo <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
 
-      {/* Made for a cut-out PNG: it stands on the gradient, aligned to the bottom edge. */}
-      <div className="relative aspect-4/5 w-full max-w-md justify-self-center overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-violet-700 to-slate-900">
-        {portrait ? (
-          <Image
-            src={portrait.src}
-            alt={portrait.alt}
-            fill
-            priority
-            sizes="(min-width: 768px) 448px, 100vw"
-            className="object-contain object-bottom"
-          />
-        ) : (
-          <div aria-hidden className="absolute inset-6 rounded-2xl border border-dashed border-white/25" />
-        )}
+      {/* Made for a cut-out PNG: it stands on the colour bands, aligned to the bottom edge. */}
+      <div className="relative h-[26rem] overflow-hidden sm:h-[34rem] lg:h-auto">
+        <Image
+          src={bands}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 704px, 100vw"
+          className="object-cover"
+        />
+        <Image
+          src={portrait.src}
+          alt={portrait.alt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 640px, 100vw"
+          className="object-contain object-bottom px-4 pt-8 lg:pt-16"
+        />
       </div>
     </section>
   )

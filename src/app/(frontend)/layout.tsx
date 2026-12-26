@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google'
 import { redirect } from 'next/navigation'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
@@ -8,6 +9,13 @@ import { isInstalled } from '@/lib/setup/installed'
 import { getSite, photo } from '@/lib/site'
 
 import './styles.css'
+
+const body = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '700'],
+  variable: '--font-body',
+})
+const label = JetBrains_Mono({ subsets: ['latin', 'vietnamese'], variable: '--font-label' })
 
 // Depends on the database, so it cannot be prerendered at build time.
 export const dynamic = 'force-dynamic'
@@ -34,11 +42,13 @@ export default async function FrontendLayout({ children }: { children: ReactNode
   const siteName = site.siteName || 'thedeepbuild'
 
   return (
-    <html lang="vi">
-      <body className="flex min-h-screen flex-col bg-white text-neutral-900 antialiased">
-        <Header siteName={siteName} />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-20">{children}</main>
-        <Footer siteName={siteName} social={site} />
+    <html lang="vi" className={`${body.variable} ${label.variable}`}>
+      <body className="site bg-backdrop font-sans text-ink antialiased">
+        <div className="mx-auto flex min-h-screen max-w-[88rem] flex-col border-line bg-paper min-[88rem]:border-x">
+          <Header siteName={siteName} />
+          <main className="flex-1">{children}</main>
+          <Footer siteName={siteName} social={site} />
+        </div>
         {/* Umami: cookie-free analytics, loaded only once both values are set in /admin. */}
         {site.umamiScriptUrl?.startsWith('https://') && site.umamiWebsiteId && (
           <Script src={site.umamiScriptUrl} data-website-id={site.umamiWebsiteId} />

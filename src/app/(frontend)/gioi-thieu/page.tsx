@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { JsonLd } from '@/components/site/JsonLd'
+import { homeCopy } from '@/lib/home'
+import { photos } from '@/lib/photos'
 import { baseUrl } from '@/lib/seo'
 import { getSite, photo } from '@/lib/site'
 
@@ -10,36 +12,37 @@ export const metadata: Metadata = { title: 'Giới thiệu', alternates: { canon
 
 export default async function AboutPage() {
   const site = await getSite()
-  const portrait = photo(site.avatar)
+  const portrait = photo(site.avatar) ?? photos.about
+  const copy = homeCopy(site)
 
   const base = baseUrl(site.siteUrl)
 
   return (
-    <article className="flex flex-col gap-10 pt-8 md:flex-row md:items-start">
+    <article className="grid border-b border-line lg:min-h-[40rem] lg:grid-cols-2">
       <JsonLd
         data={{
           '@type': 'Person',
           name: site.siteName,
           url: `${base}/gioi-thieu`,
-          image: portrait ? `${base}${portrait.src}` : undefined,
+          image: `${base}${portrait.src}`,
           sameAs: [site.youtube, site.tiktok, site.facebook].filter(Boolean),
         }}
       />
-      {portrait && (
+      <div className="flex items-end justify-center bg-panel px-5 pt-12 lg:order-last lg:border-l lg:border-line">
         <Image
           {...portrait}
           alt={portrait.alt}
           priority
-          sizes="(min-width: 768px) 280px, 100vw"
-          className="w-full max-w-70 rounded-2xl object-cover"
+          sizes="(min-width: 1024px) 520px, 100vw"
+          className="w-full max-w-sm lg:max-w-lg"
         />
-      )}
-      <div className="flex max-w-2xl flex-col gap-5">
-        <h1 className="text-4xl font-bold tracking-tight">Giới thiệu</h1>
+      </div>
+      <div className="flex flex-col justify-center gap-6 px-5 py-14 md:px-11 md:py-20">
+        <h1 className="display-1">Giới thiệu</h1>
         {site.bio ? (
-          <RichText data={site.bio} className="rich-text" />
+          <RichText data={site.bio} className="rich-text max-w-2xl" />
         ) : (
-          <p className="text-neutral-600">{site.description || 'Đang cập nhật.'}</p>
+          <p className="max-w-xl text-lg leading-relaxed text-muted">{copy.text}</p>
         )}
       </div>
     </article>
