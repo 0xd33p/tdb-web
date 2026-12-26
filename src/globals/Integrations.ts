@@ -58,7 +58,7 @@ export const Integrations: GlobalConfig = {
           type: 'text',
           admin: {
             description:
-              'Trong Google Cloud, thêm Redirect URI: <địa chỉ web>/api/auth/google/callback',
+              'Trong Google Cloud, thêm Redirect URI: <địa chỉ web>/api/auth/callback/google',
           },
         },
         secret('googleClientSecret', 'Client Secret'),

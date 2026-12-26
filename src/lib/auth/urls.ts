@@ -1,4 +1,4 @@
-export const CALLBACK_PATH = '/api/auth/google/callback'
+export const CALLBACK_PATH = '/api/auth/callback/google'
 
 /**
  * Public origin of the site. Production never trusts the request's Host header: it uses SERVER_URL,
