@@ -310,6 +310,7 @@ export interface Subscriber {
   id: number;
   email: string;
   status: 'pending' | 'active' | 'unsubscribed';
+  courseWaitlist?: boolean | null;
   confirmedAt?: string | null;
   lastDay?: number | null;
   confirmationSentAt?: string | null;
@@ -629,6 +630,7 @@ export interface PostsSelect<T extends boolean = true> {
 export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
   status?: T;
+  courseWaitlist?: T;
   confirmedAt?: T;
   lastDay?: T;
   confirmationSentAt?: T;
@@ -802,6 +804,8 @@ export interface SiteSetting {
  */
 export interface Marketing {
   id: number;
+  courseTitle?: string | null;
+  courseDescription?: string | null;
   giftTitle?: string | null;
   giftUrl?: string | null;
   updatedAt?: string | null;
@@ -954,6 +958,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  * via the `definition` "marketing_select".
  */
 export interface MarketingSelect<T extends boolean = true> {
+  courseTitle?: T;
+  courseDescription?: T;
   giftTitle?: T;
   giftUrl?: T;
   updatedAt?: T;

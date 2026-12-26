@@ -70,6 +70,15 @@ describe('Setup Wizard', () => {
     expect((await payload.count({ collection: 'subscribers' })).totalDocs).toBe(1)
   })
 
+  it('adds an existing or new address to the course waitlist', async () => {
+    const { subscribe } = await import('../../src/lib/subscribe')
+    await subscribe(payload, 'fan@example.com', true)
+    await subscribe(payload, 'fan@example.com')
+    const { docs } = await payload.find({ collection: 'subscribers' })
+    expect(docs).toHaveLength(1)
+    expect(docs[0]!.courseWaitlist).toBe(true)
+  })
+
   it('shows only published workflows and builds the slug from the title', async () => {
     const { findWorkflow, getWorkflows } = await import('../../src/lib/workflows')
     const [topic] = (await payload.find({ collection: 'topics', sort: 'order' })).docs

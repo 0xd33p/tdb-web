@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [workflows, posts] = await Promise.all([getWorkflows(), getPosts()])
 
   return [
-    ...['/', '/gioi-thieu', '/workflows', '/blog', ...Object.values(policies).map((p) => p.path)].map(
+    ...['/', '/gioi-thieu', '/workflows', '/khoa-hoc', '/blog', ...Object.values(policies).map((p) => p.path)].map(
       (path) => ({ url: `${base}${path}` }),
     ),
     ...workflows.map((w) => ({ url: `${base}/workflows/${w.slug}`, lastModified: w.updatedAt })),

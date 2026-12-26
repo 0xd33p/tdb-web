@@ -19,7 +19,7 @@ export async function subscribeAction(
   if (form.get('website')) return done
   const payload = await getPayload({ config })
   const email = String(form.get('email') ?? '').trim().toLowerCase()
-  const valid = await subscribe(payload, email)
+  const valid = await subscribe(payload, email, form.get('list') === 'course')
   // After the response: sending must not slow the form or reveal whether the address is known.
   if (valid) after(() => sendConfirmation(payload, email))
   return valid ? done : { ok: false, message: 'Email chưa đúng định dạng.' }

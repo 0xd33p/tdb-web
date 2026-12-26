@@ -10,33 +10,28 @@ type Social = { youtube?: string | null; tiktok?: string | null; facebook?: stri
 
 export function Header({ siteName, account }: { siteName: string; account: string | null }) {
   return (
-    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-5 border-b border-line bg-paper px-5 md:h-16 md:flex-nowrap md:px-11">
-      <Link href="/" className="flex h-15 items-end gap-2.5 font-bold md:h-full">
+    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-5 border-b border-line bg-paper px-5 lg:h-16 lg:flex-nowrap md:px-11">
+      <Link href="/" className="flex h-15 items-end gap-2.5 font-bold lg:h-full">
         <Image {...photos.head} alt="" sizes="56px" className="size-14" />
         <span className="self-center">{siteName}</span>
       </Link>
       <nav
         aria-label="Chính"
-        className="order-last -mx-3 flex w-full gap-1 pb-2 md:order-none md:mx-0 md:w-auto md:pb-0"
+        className="order-last -mx-3 flex w-full gap-1 pb-2 lg:order-none lg:mx-0 lg:w-auto lg:pb-0"
       >
         <NavLinks />
-        {account && (
-          <Link
-            href="/tai-khoan"
-            prefetch={false}
-            className="ml-auto rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap md:hidden"
-          >
-            {account}
-          </Link>
-        )}
       </nav>
       <div className="ml-auto flex items-center gap-2">
         {account && (
-          <Link href="/tai-khoan" prefetch={false} className="btn btn-line px-3.5 py-1.5 text-sm max-md:hidden">
+          <Link href="/tai-khoan" prefetch={false} className="btn btn-line px-3.5 py-1.5 text-sm">
             {account}
           </Link>
         )}
-        <Link href="/#dang-ky" className="btn btn-gold px-3.5 py-1.5 text-sm">
+        {/* Phones have room for one button; the sign-up link stays in the footer. */}
+        <Link
+          href="/#dang-ky"
+          className={`btn btn-gold px-3.5 py-1.5 text-sm ${account ? 'max-md:hidden' : ''}`}
+        >
           Nhận tin
         </Link>
       </div>
@@ -53,6 +48,7 @@ export function Footer({ siteName, social }: { siteName: string; social: Social 
 
   const pages = [
     ['Workflows', '/workflows'],
+    ['Khoá học', '/khoa-hoc'],
     ['Blog', '/blog'],
     ['Giới thiệu', '/gioi-thieu'],
     ['Nhận tin', '/#dang-ky'],

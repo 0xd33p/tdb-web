@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 
 const links = [
   ['Workflows', '/workflows'],
+  ['Khoá học', '/khoa-hoc'],
   ['Blog', '/blog'],
   ['Giới thiệu', '/gioi-thieu'],
 ]
