@@ -28,7 +28,7 @@ export async function PolicyPage({ name }: { name: keyof typeof policies }) {
           <RichText data={custom} />
         ) : (
           policy.sections.map((section) => (
-            <section key={section.heading}>
+            <section key={section.heading} className="[&>*+*]:mt-3">
               <h2>{section.heading}</h2>
               {section.body.map((text) => (
                 <p key={text}>{text}</p>
