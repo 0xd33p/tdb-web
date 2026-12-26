@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { discounted } from '../../src/lib/marketing/coupon'
-import { textToHtml } from '../../src/lib/marketing/mail'
-import { dueStep } from '../../src/lib/marketing/sequence'
+import { discounted } from '../../src/features/marketing/coupon'
+import { textToHtml } from '../../src/features/marketing/mail'
+import { dueStep } from '../../src/features/marketing/sequence'
 
 describe('discounted', () => {
   it('never reaches free or raises the price', () => {

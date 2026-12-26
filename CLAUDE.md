@@ -21,6 +21,18 @@ Common to tdb-web, tdb-platform and authwright. Source: the Linear document "Chu
 5. Environment variables are read in one config file only.
 6. Code, comments and commits are in English.
 
-Current state: rule 1 is met. The layout is still by layer (`lib/`, `components/`, `collections/`)
-and `process.env` is read in several files, so rules 2, 3 and 5 are not met yet. Follow the standard
-in new code where it fits, and move existing code only in a change made for that purpose.
+Current state: rules 1, 2 and 3 are met and ESLint enforces rule 3. Rules 4 and 5 are not met yet
+(some routes hold logic, and `process.env` is read in several files). Follow the standard in new code.
+
+## Layout
+
+- `src/app/` routes and pages.
+- `src/features/<name>/` auth, files, marketing, orders, posts, setup, workflows. Outside code imports
+  from `@/features/<name>` only; files inside a feature import each other by relative path.
+  A client component must not import a feature entry, because the entry also exports server code.
+- `src/shared/` site-wide data and components used by several pages.
+- `src/lib/` small technical helpers with no knowledge of features.
+- `src/collections/`, `src/globals/`, `src/fields/`, `src/migrations/` Payload schema.
+- Payload refers to admin components by file path (`components` options), not through a feature entry.
+  After moving one, run `pnpm generate:importmap`.
+- Tests may import a feature's internal files.

@@ -1,8 +1,8 @@
 import { createHmac } from 'crypto'
 import { describe, expect, it } from 'vitest'
 
-import { findOrderCode, newOrderCode } from '../../src/lib/orders/code'
-import { parseTransfer, verifySignature } from '../../src/lib/orders/sepay'
+import { findOrderCode, newOrderCode } from '../../src/features/orders/code'
+import { parseTransfer, verifySignature } from '../../src/features/orders/sepay'
 
 const sign = (body: string, ts: number, secret = 'k') =>
   `sha256=${createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex')}`

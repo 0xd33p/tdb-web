@@ -7,7 +7,7 @@ import { RootPage, generatePageMetadata } from '@payloadcms/next/views'
 import { importMap } from '../importMap'
 import { redirect } from 'next/navigation'
 
-import { isInstalled } from '@/lib/setup/installed'
+import { isInstalled } from '@/features/setup'
 
 type Args = {
   params: Promise<{

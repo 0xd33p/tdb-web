@@ -2,11 +2,11 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-import { JsonLd } from '@/components/site/JsonLd'
-import { homeCopy } from '@/lib/home'
-import { photos } from '@/lib/photos'
+import { JsonLd } from '@/shared/components/JsonLd'
+import { homeCopy } from '@/shared/home'
+import { photos } from '@/shared/photos'
 import { baseUrl } from '@/lib/seo'
-import { getSite, photo } from '@/lib/site'
+import { getSite, photo } from '@/shared/site'
 
 export const metadata: Metadata = { title: 'Giới thiệu', alternates: { canonical: '/gioi-thieu' } }
 

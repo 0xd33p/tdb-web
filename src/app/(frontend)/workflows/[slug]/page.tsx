@@ -5,15 +5,15 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
-import { BuyButton } from '@/components/site/BuyButton'
-import { JsonLd } from '@/components/site/JsonLd'
-import { Section } from '@/components/site/Section'
-import { hasVideos, Videos } from '@/components/site/Videos'
-import { paymentConfig } from '@/lib/orders/config'
+import { BuyButton } from '@/features/orders'
+import { JsonLd } from '@/shared/components/JsonLd'
+import { Section } from '@/shared/components/Section'
+import { hasVideos, Videos } from '@/shared/components/Videos'
+import { paymentConfig } from '@/features/orders'
 import { formatPrice } from '@/lib/price'
 import { baseUrl } from '@/lib/seo'
-import { getSite, photo } from '@/lib/site'
-import { getWorkflow } from '@/lib/workflows'
+import { getSite, photo } from '@/shared/site'
+import { getWorkflow } from '@/features/workflows'
 
 type Props = {
   params: Promise<{ slug: string }>

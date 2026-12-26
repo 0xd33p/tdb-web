@@ -2,9 +2,9 @@ import config from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { currentCustomer } from '@/lib/auth/session'
-import { publicOrigin } from '@/lib/auth/urls'
-import { downloadUrl, storage } from '@/lib/files/r2'
+import { currentCustomer } from '@/features/auth'
+import { publicOrigin } from '@/lib/origin'
+import { downloadUrl, storage } from '@/features/files'
 
 export const dynamic = 'force-dynamic'
 

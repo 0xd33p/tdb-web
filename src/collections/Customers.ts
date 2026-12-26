@@ -5,7 +5,7 @@ const adminOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
 /**
  * People who sign in with Google. Deliberately not a Payload auth collection: access rules treat
  * any `req.user` as an administrator, so customers must never become one. Their session is a
- * separate cookie (lib/auth/session.ts). Rows are only created by the Google callback.
+ * separate cookie (features/auth). Rows are only created by the Google callback.
  */
 export const Customers: CollectionConfig = {
   slug: 'customers',

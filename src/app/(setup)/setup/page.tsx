@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 
-import { isInstalled } from '@/lib/setup/installed'
+import { isInstalled } from '@/features/setup'
 
 import { Wizard } from './Wizard'
 

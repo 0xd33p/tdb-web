@@ -2,8 +2,8 @@ import config from '@payload-config'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
-import { Section } from '@/components/site/Section'
-import { SubscribeForm } from '@/components/site/SubscribeForm'
+import { Section } from '@/shared/components/Section'
+import { SubscribeForm } from '@/features/marketing'
 
 const fallback =
   'Khoá học đang được chuẩn bị. Để lại email, bạn sẽ được báo khi mở đăng ký.'

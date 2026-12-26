@@ -4,11 +4,11 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 
 import { checkR2, sendViaResend } from '@/lib/services'
-import { systemChecks, type Check } from '@/lib/setup/checks'
-import { readInput, validate } from '@/lib/setup/input'
-import { install, type Avatar } from '@/lib/setup/install'
-import { isInstalled } from '@/lib/setup/installed'
-import { tokenError } from '@/lib/setup/token'
+import { systemChecks, type Check } from '@/features/setup'
+import { readInput, validate } from '@/features/setup'
+import { install, type Avatar } from '@/features/setup'
+import { isInstalled } from '@/features/setup'
+import { tokenError } from '@/features/setup'
 
 export type Result = { ok: boolean; message: string }
 

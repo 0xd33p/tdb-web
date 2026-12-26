@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next'
 
-import { policies } from '@/lib/policies'
-import { getPosts } from '@/lib/posts'
+import { policies } from '@/shared/policies'
+import { getPosts } from '@/features/posts'
 import { baseUrl } from '@/lib/seo'
-import { isInstalled } from '@/lib/setup/installed'
-import { getSite } from '@/lib/site'
-import { getWorkflows } from '@/lib/workflows'
+import { isInstalled } from '@/features/setup'
+import { getSite } from '@/shared/site'
+import { getWorkflows } from '@/features/workflows'
 
 export const dynamic = 'force-dynamic'
 

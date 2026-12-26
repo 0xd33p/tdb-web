@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Section } from '@/components/site/Section'
-import { WorkflowList } from '@/components/site/WorkflowList'
-import { photos } from '@/lib/photos'
-import { getWorkflows } from '@/lib/workflows'
+import { Section } from '@/shared/components/Section'
+import { WorkflowList } from '@/features/workflows'
+import { photos } from '@/shared/photos'
+import { getWorkflows } from '@/features/workflows'
 
 const description = 'Workflow AI làm video, tải về và chạy bằng Claude hoặc Codex.'
 

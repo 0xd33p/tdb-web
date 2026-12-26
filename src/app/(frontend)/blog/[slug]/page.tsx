@@ -3,11 +3,11 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-import { JsonLd } from '@/components/site/JsonLd'
+import { JsonLd } from '@/shared/components/JsonLd'
 import { formatDate } from '@/lib/date'
-import { getPost } from '@/lib/posts'
+import { getPost } from '@/features/posts'
 import { baseUrl } from '@/lib/seo'
-import { getSite, photo } from '@/lib/site'
+import { getSite, photo } from '@/shared/site'
 
 type Props = { params: Promise<{ slug: string }> }
 

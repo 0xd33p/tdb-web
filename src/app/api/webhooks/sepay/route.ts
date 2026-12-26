@@ -2,10 +2,10 @@ import config from '@payload-config'
 import { after, NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { applyTransfer } from '@/lib/orders/apply'
-import { paymentConfig } from '@/lib/orders/config'
-import { sendPaidEmail } from '@/lib/orders/notify'
-import { parseTransfer, verifySignature } from '@/lib/orders/sepay'
+import { applyTransfer } from '@/features/orders'
+import { paymentConfig } from '@/features/orders'
+import { sendPaidEmail } from '@/features/orders'
+import { parseTransfer, verifySignature } from '@/features/orders'
 
 /** Payments keep being recorded even while sales are closed. */
 export async function POST(request: NextRequest) {

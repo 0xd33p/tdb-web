@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 
-import { AwaitPayment } from '@/components/site/AwaitPayment'
-import { Section } from '@/components/site/Section'
-import { currentCustomer } from '@/lib/auth/session'
-import { paymentConfig, qrImageUrl } from '@/lib/orders/config'
+import { AwaitPayment } from '@/features/orders'
+import { Section } from '@/shared/components/Section'
+import { currentCustomer } from '@/features/auth'
+import { paymentConfig, qrImageUrl } from '@/features/orders'
 import { formatPrice } from '@/lib/price'
 
 export const metadata: Metadata = { title: 'Đơn hàng', robots: { index: false } }

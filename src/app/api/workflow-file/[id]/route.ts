@@ -3,9 +3,9 @@ import { randomBytes } from 'crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { publicOrigin } from '@/lib/auth/urls'
-import { putFile, safeFileName, storage } from '@/lib/files/r2'
-import { MAX_UPLOAD_BYTES } from '@/lib/files/limits'
+import { publicOrigin } from '@/lib/origin'
+import { putFile, safeFileName, storage } from '@/features/files'
+import { MAX_UPLOAD_BYTES } from '@/features/files'
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status })
 

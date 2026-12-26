@@ -2,8 +2,8 @@ import config from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { cookieOptions, SESSION_COOKIE } from '@/lib/auth/session'
-import { publicOrigin } from '@/lib/auth/urls'
+import { cookieOptions, SESSION_COOKIE } from '@/features/auth'
+import { publicOrigin } from '@/lib/origin'
 
 export async function POST(request: NextRequest) {
   const payload = await getPayload({ config })

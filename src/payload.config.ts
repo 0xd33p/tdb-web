@@ -36,8 +36,8 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     components: {
       graphics: {
-        Logo: '/components/AdminBrand#Logo',
-        Icon: '/components/AdminBrand#Icon',
+        Logo: '/shared/components/AdminBrand#Logo',
+        Icon: '/shared/components/AdminBrand#Icon',
       },
     },
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
