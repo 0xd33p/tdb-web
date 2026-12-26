@@ -1,6 +1,6 @@
 import { APIError, type CollectionConfig } from 'payload'
 
-/** Administrators only. Customer accounts will be a separate collection (DIN-31). */
+/** Administrators only. Customers are a separate, non-auth collection (Customers.ts). */
 export const Admins: CollectionConfig = {
   slug: 'admins',
   admin: { useAsTitle: 'email' },

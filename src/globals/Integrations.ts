@@ -42,7 +42,15 @@ export const Integrations: GlobalConfig = {
       type: 'collapsible',
       label: 'Đăng nhập Google',
       fields: [
-        { name: 'googleClientId', label: 'Client ID', type: 'text' },
+        {
+          name: 'googleClientId',
+          label: 'Client ID',
+          type: 'text',
+          admin: {
+            description:
+              'Trong Google Cloud, thêm Redirect URI: <địa chỉ web>/api/auth/google/callback',
+          },
+        },
         secret('googleClientSecret', 'Client Secret'),
       ],
     },

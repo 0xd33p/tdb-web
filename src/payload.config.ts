@@ -6,6 +6,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Admins } from './collections/Admins'
+import { Customers } from './collections/Customers'
 import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
 import { Subscribers } from './collections/Subscribers'
@@ -35,7 +36,7 @@ export default buildConfig({
     },
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
-  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers],
+  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers],
   globals: [SiteSettings, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),

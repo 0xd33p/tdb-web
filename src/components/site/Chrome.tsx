@@ -7,7 +7,7 @@ import { NavLinks } from './NavLinks'
 
 type Social = { youtube?: string | null; tiktok?: string | null; facebook?: string | null }
 
-export function Header({ siteName }: { siteName: string }) {
+export function Header({ siteName, account }: { siteName: string; account: string | null }) {
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center gap-x-5 border-b border-line bg-paper px-5 md:h-16 md:flex-nowrap md:px-11">
       <Link href="/" className="flex h-15 items-end gap-2.5 font-bold md:h-full">
@@ -19,10 +19,26 @@ export function Header({ siteName }: { siteName: string }) {
         className="order-last -mx-3 flex w-full gap-1 pb-2 md:order-none md:mx-0 md:w-auto md:pb-0"
       >
         <NavLinks />
+        {account && (
+          <Link
+            href="/tai-khoan"
+            prefetch={false}
+            className="ml-auto rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap md:hidden"
+          >
+            {account}
+          </Link>
+        )}
       </nav>
-      <Link href="/#dang-ky" className="btn btn-gold ml-auto px-3.5 py-1.5 text-sm">
-        Nhận tin
-      </Link>
+      <div className="ml-auto flex items-center gap-2">
+        {account && (
+          <Link href="/tai-khoan" prefetch={false} className="btn btn-line px-3.5 py-1.5 text-sm max-md:hidden">
+            {account}
+          </Link>
+        )}
+        <Link href="/#dang-ky" className="btn btn-gold px-3.5 py-1.5 text-sm">
+          Nhận tin
+        </Link>
+      </div>
     </header>
   )
 }
