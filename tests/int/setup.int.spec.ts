@@ -62,6 +62,14 @@ describe('Setup Wizard', () => {
 
   const countAdmins = async () => (await payload.count({ collection: 'admins' })).totalDocs
 
+  it('stores a newsletter address once and rejects invalid ones', async () => {
+    const { subscribe } = await import('../../src/lib/subscribe')
+    expect(await subscribe(payload, 'not-an-email')).toBe(false)
+    expect(await subscribe(payload, ' Fan@Example.com ')).toBe(true)
+    expect(await subscribe(payload, 'fan@example.com')).toBe(true)
+    expect((await payload.count({ collection: 'subscribers' })).totalDocs).toBe(1)
+  })
+
   it('blocks creating an admin outside /setup', async () => {
     await expect(
       payload.create({
