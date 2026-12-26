@@ -22,7 +22,13 @@ export async function paidOrder(payload: Payload, customerId: number, workflowId
  * Returns the order to show for this purchase: the one already paid, an open one at the same
  * price, or a new one. Repeated clicks therefore do not pile up orders.
  */
-export async function orderFor(payload: Payload, customer: Customer, workflow: Workflow) {
+export async function orderFor(
+  payload: Payload,
+  customer: Customer,
+  workflow: Workflow,
+  coupon?: { code: string; amount: number } | null,
+) {
+  const amount = coupon?.amount ?? workflow.price
   const paid = await paidOrder(payload, customer.id, workflow.id)
   if (paid) return paid
 
@@ -32,7 +38,8 @@ export async function orderFor(payload: Payload, customer: Customer, workflow: W
       customer: { equals: customer.id },
       workflow: { equals: workflow.id },
       status: { equals: 'pending' },
-      amount: { equals: workflow.price },
+      amount: { equals: amount },
+      couponCode: coupon ? { equals: coupon.code } : { exists: false },
     },
     limit: 1,
     depth: 0,
@@ -45,7 +52,8 @@ export async function orderFor(payload: Payload, customer: Customer, workflow: W
       // The unique index rejects the rare collision; the buyer simply clicks again.
       code: newOrderCode(),
       status: 'pending',
-      amount: workflow.price,
+      amount,
+      couponCode: coupon?.code,
       customer: customer.id,
       customerEmail: customer.email,
       workflow: workflow.id,

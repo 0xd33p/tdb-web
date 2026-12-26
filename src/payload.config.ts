@@ -6,7 +6,9 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Admins } from './collections/Admins'
+import { Coupons } from './collections/Coupons'
 import { Customers } from './collections/Customers'
+import { Emails } from './collections/Emails'
 import { Media } from './collections/Media'
 import { Orders } from './collections/Orders'
 import { Posts } from './collections/Posts'
@@ -15,6 +17,7 @@ import { Topics } from './collections/Topics'
 import { Transactions } from './collections/Transactions'
 import { Workflows } from './collections/Workflows'
 import { Integrations } from './globals/Integrations'
+import { Marketing } from './globals/Marketing'
 import { Policies } from './globals/Policies'
 import { SiteSettings } from './globals/SiteSettings'
 import { emailAdapter } from './lib/email'
@@ -39,8 +42,8 @@ export default buildConfig({
     },
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
-  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers, Orders, Transactions],
-  globals: [SiteSettings, Policies, Integrations],
+  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers, Orders, Transactions, Coupons, Emails],
+  globals: [SiteSettings, Marketing, Policies, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   graphQL: { disable: true },

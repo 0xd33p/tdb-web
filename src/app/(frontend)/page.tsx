@@ -1,6 +1,8 @@
+import config from '@payload-config'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { getPayload } from 'payload'
 
 import { Hero } from '@/components/site/Hero'
 import { PostGrid } from '@/components/site/PostGrid'
@@ -19,6 +21,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 type Props = { searchParams: Promise<{ 'chu-de'?: string }> }
 
 export default async function HomePage({ searchParams }: Props) {
+  const marketing = await (await getPayload({ config })).findGlobal({ slug: 'marketing' })
   const { 'chu-de': topic } = await searchParams
   const [site, allWorkflows, posts] = await Promise.all([getSite(), getWorkflows(), getPosts()])
   const copy = homeCopy(site)
@@ -153,8 +156,11 @@ export default async function HomePage({ searchParams }: Props) {
           >
             <h3 className="text-xl font-bold">Đăng ký nhận tin</h3>
             <p className="text-muted">
-              Để lại email để biết khi workflow mở bán. Muốn huỷ, trả lời bất kỳ thư nào.
+              Để lại email để biết khi workflow mở bán. Mỗi thư đều có liên kết huỷ.
             </p>
+            {marketing.giftTitle && marketing.giftUrl && (
+              <p className="font-medium">Quà tặng khi đăng ký: {marketing.giftTitle}</p>
+            )}
             <SubscribeForm />
           </div>
         </div>

@@ -76,6 +76,8 @@ export interface Config {
     customers: Customer;
     orders: Order;
     transactions: Transaction;
+    coupons: Coupon;
+    'sequence-emails': SequenceEmail;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +94,8 @@ export interface Config {
     customers: CustomersSelect<false> | CustomersSelect<true>;
     orders: OrdersSelect<false> | OrdersSelect<true>;
     transactions: TransactionsSelect<false> | TransactionsSelect<true>;
+    coupons: CouponsSelect<false> | CouponsSelect<true>;
+    'sequence-emails': SequenceEmailsSelect<false> | SequenceEmailsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -103,11 +107,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    marketing: Marketing;
     policies: Policy;
     integrations: Integration;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    marketing: MarketingSelect<false> | MarketingSelect<true>;
     policies: PoliciesSelect<false> | PoliciesSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
   };
@@ -303,6 +309,10 @@ export interface Post {
 export interface Subscriber {
   id: number;
   email: string;
+  status: 'pending' | 'active' | 'unsubscribed';
+  confirmedAt?: string | null;
+  lastDay?: number | null;
+  confirmationSentAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -331,6 +341,7 @@ export interface Order {
   code: string;
   status: 'pending' | 'paid' | 'review' | 'cancelled';
   amount: number;
+  couponCode?: string | null;
   customer?: (number | null) | Customer;
   customerEmail: string;
   workflow?: (number | null) | Workflow;
@@ -355,6 +366,42 @@ export interface Transaction {
   gateway?: string | null;
   accountNumber?: string | null;
   referenceCode?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons".
+ */
+export interface Coupon {
+  id: number;
+  code: string;
+  type: 'percent' | 'amount';
+  value: number;
+  active?: boolean | null;
+  expiresAt?: string | null;
+  /**
+   * Để trống: không giới hạn.
+   */
+  maxUses?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Chỉ thư được bật mới gửi. Liên kết huỷ nhận thư được tự thêm vào cuối.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sequence-emails".
+ */
+export interface SequenceEmail {
+  id: number;
+  subject: string;
+  delayDays: number;
+  /**
+   * Văn bản thuần. Dòng trống ngăn đoạn; địa chỉ https:// tự thành liên kết.
+   */
+  body: string;
+  active?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -417,6 +464,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'transactions';
         value: number | Transaction;
+      } | null)
+    | ({
+        relationTo: 'coupons';
+        value: number | Coupon;
+      } | null)
+    | ({
+        relationTo: 'sequence-emails';
+        value: number | SequenceEmail;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -573,6 +628,10 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
+  status?: T;
+  confirmedAt?: T;
+  lastDay?: T;
+  confirmationSentAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -597,6 +656,7 @@ export interface OrdersSelect<T extends boolean = true> {
   code?: T;
   status?: T;
   amount?: T;
+  couponCode?: T;
   customer?: T;
   customerEmail?: T;
   workflow?: T;
@@ -620,6 +680,32 @@ export interface TransactionsSelect<T extends boolean = true> {
   gateway?: T;
   accountNumber?: T;
   referenceCode?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coupons_select".
+ */
+export interface CouponsSelect<T extends boolean = true> {
+  code?: T;
+  type?: T;
+  value?: T;
+  active?: T;
+  expiresAt?: T;
+  maxUses?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sequence-emails_select".
+ */
+export interface SequenceEmailsSelect<T extends boolean = true> {
+  subject?: T;
+  delayDays?: T;
+  body?: T;
+  active?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -707,6 +793,17 @@ export interface SiteSetting {
   umamiScriptUrl?: string | null;
   umamiWebsiteId?: string | null;
   setupCompletedAt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing".
+ */
+export interface Marketing {
+  id: number;
+  giftTitle?: string | null;
+  giftUrl?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -848,6 +945,17 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   umamiScriptUrl?: T;
   umamiWebsiteId?: T;
   setupCompletedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "marketing_select".
+ */
+export interface MarketingSelect<T extends boolean = true> {
+  giftTitle?: T;
+  giftUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

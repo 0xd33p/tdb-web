@@ -29,6 +29,7 @@ export const Orders: CollectionConfig = {
     { name: 'code', label: 'Mã đơn', type: 'text', required: true, unique: true, admin: { readOnly: true } },
     { name: 'status', label: 'Trạng thái', type: 'select', required: true, defaultValue: 'pending', options: orderStatuses },
     { name: 'amount', label: 'Số tiền (VND)', type: 'number', required: true, admin: { readOnly: true } },
+    { name: 'couponCode', label: 'Mã giảm giá', type: 'text', admin: { readOnly: true } },
     { name: 'customer', label: 'Khách hàng', type: 'relationship', relationTo: 'customers', admin: { readOnly: true } },
     { name: 'customerEmail', label: 'Email khách', type: 'email', required: true, admin: { readOnly: true } },
     { name: 'workflow', label: 'Workflow', type: 'relationship', relationTo: 'workflows', admin: { readOnly: true } },

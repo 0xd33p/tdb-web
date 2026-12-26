@@ -5,12 +5,13 @@ import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import { currentCustomer } from '../auth/session'
+import { applyCoupon } from '../marketing/coupon'
 import { findWorkflow } from '../workflows'
 import { paymentConfig } from './config'
 import { orderFor } from './create'
 
 /** Everything is re-read on the server: the form only says which workflow. */
-export async function buy(slug: string) {
+export async function buy(slug: string, form: FormData) {
   const payload = await getPayload({ config })
   const workflow = await findWorkflow(slug, payload)
   if (!workflow) redirect('/workflows')
@@ -20,6 +21,10 @@ export async function buy(slug: string) {
   const settings = await paymentConfig(payload)
   if (!settings?.salesOpen || workflow.price <= 0 || !workflow.fileKey) redirect(page)
 
-  const order = await orderFor(payload, customer, workflow)
+  const raw = String(form.get('coupon') ?? '').trim()
+  const coupon = raw ? await applyCoupon(payload, raw, workflow.price) : null
+  if (raw && !coupon) redirect(`${page}?ma=loi`)
+
+  const order = await orderFor(payload, customer, workflow, coupon)
   redirect(`/don-hang/${order.code}`)
 }

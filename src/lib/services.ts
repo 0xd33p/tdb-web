@@ -2,7 +2,14 @@ import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client
 
 export async function sendViaResend(
   apiKey: string,
-  mail: { from: string; to: string | string[]; subject: string; html?: string; text?: string },
+  mail: {
+    from: string
+    to: string | string[]
+    subject: string
+    html?: string
+    text?: string
+    headers?: Record<string, string>
+  },
 ): Promise<void> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

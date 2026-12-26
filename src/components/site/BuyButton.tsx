@@ -8,7 +8,13 @@ import { paymentConfig } from '@/lib/orders/config'
 import { paidOrder } from '@/lib/orders/create'
 import type { Workflow } from '@/payload-types'
 
-export async function BuyButton({ workflow }: { workflow: Workflow }) {
+export async function BuyButton({
+  workflow,
+  badCoupon,
+}: {
+  workflow: Workflow
+  badCoupon?: boolean
+}) {
   const payload = await getPayload({ config })
   const customer = await currentCustomer()
   const paid = customer ? await paidOrder(payload, customer.id, workflow.id) : null
@@ -29,7 +35,21 @@ export async function BuyButton({ workflow }: { workflow: Workflow }) {
   }
 
   return (
-    <form action={buy.bind(null, workflow.slug)}>
+    <form action={buy.bind(null, workflow.slug)} className="flex flex-col items-start gap-3">
+      {customer && (
+        <input
+          name="coupon"
+          maxLength={40}
+          aria-label="Mã giảm giá"
+          placeholder="Mã giảm giá (nếu có)"
+          className="rounded-[9px] border border-edge bg-paper px-4 py-2.5 uppercase placeholder:normal-case placeholder:text-muted"
+        />
+      )}
+      {badCoupon && (
+        <p role="alert" className="text-red-700 dark:text-red-400">
+          Mã không dùng được cho đơn này.
+        </p>
+      )}
       <button type="submit" className="btn btn-gold cursor-pointer">
         {customer ? 'Mua ngay' : 'Đăng nhập để mua'}
       </button>

@@ -15,7 +15,10 @@ import { baseUrl } from '@/lib/seo'
 import { getSite, photo } from '@/lib/site'
 import { getWorkflow } from '@/lib/workflows'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = {
+  params: Promise<{ slug: string }>
+  searchParams: Promise<{ ma?: string }>
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const workflow = await getWorkflow((await params).slug)
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function WorkflowPage({ params }: Props) {
+export default async function WorkflowPage({ params, searchParams }: Props) {
   const workflow = await getWorkflow((await params).slug)
   if (!workflow) notFound()
 
@@ -87,7 +90,7 @@ export default async function WorkflowPage({ params }: Props) {
           <h1 className="display-2">{workflow.title}</h1>
           <p className="text-lg leading-relaxed text-muted">{workflow.summary}</p>
           <p className="font-mono text-2xl font-medium">{formatPrice(workflow.price)}</p>
-          <BuyButton workflow={workflow} />
+          <BuyButton workflow={workflow} badCoupon={(await searchParams).ma === 'loi'} />
         </div>
         {cover && (
           <Image
