@@ -2,7 +2,7 @@ import config from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { unsubscribe } from '@/lib/marketing/subscribers'
+import { unsubscribe } from '@/features/marketing'
 
 /** One-click unsubscribe (RFC 8058), called by the mail client. The signed token is the proof. */
 export async function POST(request: NextRequest) {

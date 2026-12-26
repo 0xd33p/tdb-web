@@ -2,11 +2,12 @@ import config from '@payload-config'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 
-import { googleClient } from '@/lib/auth/config'
-import { authorizeUrl, newAttempt } from '@/lib/auth/google'
-import { cookieOptions } from '@/lib/auth/session'
-import { seal } from '@/lib/auth/token'
-import { CALLBACK_PATH, publicOrigin, safeNext } from '@/lib/auth/urls'
+import { googleClient } from '@/features/auth'
+import { authorizeUrl, newAttempt } from '@/features/auth'
+import { cookieOptions } from '@/features/auth'
+import { seal } from '@/lib/token'
+import { publicOrigin } from '@/lib/origin'
+import { CALLBACK_PATH, safeNext } from '@/features/auth'
 
 export const dynamic = 'force-dynamic'
 

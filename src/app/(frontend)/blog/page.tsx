@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
-import { PostGrid } from '@/components/site/PostGrid'
-import { Section } from '@/components/site/Section'
-import { getPosts } from '@/lib/posts'
+import { PostGrid } from '@/features/posts'
+import { Section } from '@/shared/components/Section'
+import { getPosts } from '@/features/posts'
 
 const description = 'Ghi chép về làm video bằng AI và mỗi ngày tốt hơn một chút.'
 

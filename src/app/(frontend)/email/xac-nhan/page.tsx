@@ -2,7 +2,7 @@ import config from '@payload-config'
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
-import { Section } from '@/components/site/Section'
+import { Section } from '@/shared/components/Section'
 
 import { confirmAction } from '../actions'
 

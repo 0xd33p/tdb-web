@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { safeFileName } from '../../src/lib/files/r2'
+import { safeFileName } from '../../src/features/files/r2'
 
 describe('safeFileName', () => {
   it('keeps names usable in keys and headers', () => {

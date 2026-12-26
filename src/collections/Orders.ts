@@ -1,7 +1,7 @@
 import { after } from 'next/server'
 import type { CollectionConfig } from 'payload'
 
-import { sendPaidEmail } from '../lib/orders/notify'
+import { sendPaidEmail } from '@/features/orders'
 
 const adminOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
 

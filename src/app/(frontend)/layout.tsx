@@ -6,11 +6,11 @@ import Script from 'next/script'
 import { getPayload } from 'payload'
 import type { ReactNode } from 'react'
 
-import { Footer, Header } from '@/components/site/Chrome'
-import { googleClient } from '@/lib/auth/config'
-import { currentCustomer } from '@/lib/auth/session'
-import { isInstalled } from '@/lib/setup/installed'
-import { getSite, photo } from '@/lib/site'
+import { Footer, Header } from '@/shared/components/Chrome'
+import { googleClient } from '@/features/auth'
+import { currentCustomer } from '@/features/auth'
+import { isInstalled } from '@/features/setup'
+import { getSite, photo } from '@/shared/site'
 
 import './styles.css'
 

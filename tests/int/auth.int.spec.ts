@@ -1,10 +1,11 @@
 import type { Payload } from 'payload'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import { signInCustomer } from '../../src/lib/auth/customers'
-import { authorizeUrl, newAttempt, readIdToken } from '../../src/lib/auth/google'
-import { seal, unseal } from '../../src/lib/auth/token'
-import { publicOrigin, safeNext } from '../../src/lib/auth/urls'
+import { signInCustomer } from '../../src/features/auth/customers'
+import { authorizeUrl, newAttempt, readIdToken } from '../../src/features/auth/google'
+import { seal, unseal } from '../../src/lib/token'
+import { publicOrigin } from '../../src/lib/origin'
+import { safeNext } from '../../src/features/auth/urls'
 
 beforeAll(() => {
   process.env.PAYLOAD_SECRET ||= 'test-secret'

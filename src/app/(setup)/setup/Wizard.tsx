@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, useTransition, type ComponentProps, type FormEvent } from 'react'
 
-import type { Check } from '@/lib/setup/checks'
+import type { Check } from '@/features/setup'
 
 import { completeSetup, testEmail, testStorage, verifyToken, type Result } from './actions'
 

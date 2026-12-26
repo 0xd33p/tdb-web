@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
-import { PolicyPage } from '@/components/site/PolicyPage'
-import { policies } from '@/lib/policies'
+import { PolicyPage } from '@/shared/components/PolicyPage'
+import { policies } from '@/shared/policies'
 
 const { title, description, path } = policies.refund
 

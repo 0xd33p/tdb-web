@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { Section } from '@/components/site/Section'
+import { Section } from '@/shared/components/Section'
 
 import { unsubscribeAction } from '../actions'
 

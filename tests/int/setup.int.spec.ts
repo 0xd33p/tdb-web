@@ -5,8 +5,8 @@ import pg from 'pg'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { decrypt } from '../../src/lib/crypto'
-import { validate, type SetupInput } from '../../src/lib/setup/input'
-import { tokenError } from '../../src/lib/setup/token'
+import { validate, type SetupInput } from '../../src/features/setup/input'
+import { tokenError } from '../../src/features/setup/token'
 
 // These tests WIPE the database, so they only run against a separate *_test database.
 const url = process.env.TEST_DATABASE_URL
@@ -63,7 +63,7 @@ describe('Setup Wizard', () => {
   const countAdmins = async () => (await payload.count({ collection: 'admins' })).totalDocs
 
   it('stores a newsletter address once and rejects invalid ones', async () => {
-    const { subscribe } = await import('../../src/lib/subscribe')
+    const { subscribe } = await import('../../src/features/marketing/subscribe')
     expect(await subscribe(payload, 'not-an-email')).toBe(false)
     expect(await subscribe(payload, ' Fan@Example.com ')).toBe(true)
     expect(await subscribe(payload, 'fan@example.com')).toBe(true)
@@ -71,7 +71,7 @@ describe('Setup Wizard', () => {
   })
 
   it('adds an existing or new address to the course waitlist', async () => {
-    const { subscribe } = await import('../../src/lib/subscribe')
+    const { subscribe } = await import('../../src/features/marketing/subscribe')
     await subscribe(payload, 'fan@example.com', true)
     await subscribe(payload, 'fan@example.com')
     const { docs } = await payload.find({ collection: 'subscribers' })
@@ -80,7 +80,7 @@ describe('Setup Wizard', () => {
   })
 
   it('shows only published workflows and builds the slug from the title', async () => {
-    const { findWorkflow, getWorkflows } = await import('../../src/lib/workflows')
+    const { findWorkflow, getWorkflows } = await import('../../src/features/workflows/queries')
     const [topic] = (await payload.find({ collection: 'topics', sort: 'order' })).docs
     const data = { summary: 'Mô tả', price: 199000, topic: topic.id }
     await payload.create({
@@ -97,7 +97,7 @@ describe('Setup Wizard', () => {
   })
 
   it('publishes posts with a date and keeps drafts hidden', async () => {
-    const { findPost, getPosts } = await import('../../src/lib/posts')
+    const { findPost, getPosts } = await import('../../src/features/posts/queries')
     const content = {
       root: { type: 'root', version: 1, format: '' as const, indent: 0, direction: null,
         children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', version: 1, text: 'Nội dung' }] }],
@@ -121,8 +121,8 @@ describe('Setup Wizard', () => {
   })
 
   it('seeds topics, requires one per workflow and protects topics in use', async () => {
-    const { getWorkflows } = await import('../../src/lib/workflows')
-    const { filterByTopic } = await import('../../src/lib/topics')
+    const { getWorkflows } = await import('../../src/features/workflows/queries')
+    const { filterByTopic } = await import('../../src/features/workflows/topics')
     const { docs: topics } = await payload.find({ collection: 'topics', sort: 'order' })
     expect(topics).toHaveLength(8)
 
@@ -155,14 +155,14 @@ describe('Setup Wizard', () => {
   })
 
   it('leaves nothing behind when a step fails', async () => {
-    const { install } = await import('../../src/lib/setup/install')
+    const { install } = await import('../../src/features/setup/install')
     const broken = { data: Buffer.from('not an image'), name: 'a.png', mimetype: 'image/png', size: 12 }
     await expect(install(payload, input, broken)).rejects.toThrow()
     expect(await countAdmins()).toBe(0)
   })
 
   it('installs, encrypts secrets and locks itself', async () => {
-    const { install } = await import('../../src/lib/setup/install')
+    const { install } = await import('../../src/features/setup/install')
     await install(payload, input)
 
     const site = await payload.findGlobal({ slug: 'site-settings' })
