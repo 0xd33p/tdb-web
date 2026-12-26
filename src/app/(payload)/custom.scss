@@ -1,0 +1,8 @@
+
+.brand-on-dark,
+html[data-theme='dark'] .brand-on-light {
+  display: none;
+}
+html[data-theme='dark'] .brand-on-dark {
+  display: inline;
+}

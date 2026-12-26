@@ -6,6 +6,7 @@ import './styles.css'
 export const metadata: Metadata = {
   title: 'thedeepbuild',
   description: 'Workflow AI để làm video, từ người đang dùng chúng mỗi ngày.',
+  icons: { icon: '/brand/logo-square-light.svg' },
 }
 
 export default function FrontendLayout({ children }: { children: ReactNode }) {

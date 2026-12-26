@@ -18,6 +18,13 @@ export default buildConfig({
     // Không gọi Gravatar, tránh lộ hash email admin ra dịch vụ ngoài.
     avatar: 'default',
     importMap: { baseDir: dirname },
+    components: {
+      graphics: {
+        Logo: '/components/AdminBrand#Logo',
+        Icon: '/components/AdminBrand#Icon',
+      },
+    },
+    meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
   collections: [Admins, Media],
   editor: lexicalEditor(),
