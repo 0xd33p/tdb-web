@@ -1,7 +1,13 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import type { ReactNode } from 'react'
 
+import { isInstalled } from '@/lib/setup/installed'
+
 import './styles.css'
+
+// Phụ thuộc CSDL nên không dựng tĩnh lúc build.
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'thedeepbuild',
@@ -9,7 +15,9 @@ export const metadata: Metadata = {
   icons: { icon: '/brand/logo-square-light.svg' },
 }
 
-export default function FrontendLayout({ children }: { children: ReactNode }) {
+export default async function FrontendLayout({ children }: { children: ReactNode }) {
+  if (!(await isInstalled())) redirect('/setup')
+
   return (
     <html lang="vi">
       <body className="min-h-screen bg-white text-neutral-900 antialiased">{children}</body>

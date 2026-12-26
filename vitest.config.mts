@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'url'
 import { defineConfig } from 'vitest/config'
 
+const path = (p: string) => fileURLToPath(new URL(p, import.meta.url))
+
 export default defineConfig({
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  test: { environment: 'node', include: ['tests/int/**/*.int.spec.ts'] },
+  resolve: { alias: { '@payload-config': path('./src/payload.config.ts'), '@': path('./src') } },
+  test: { environment: 'node', include: ['tests/int/**/*.int.spec.ts'], testTimeout: 30_000 },
 })

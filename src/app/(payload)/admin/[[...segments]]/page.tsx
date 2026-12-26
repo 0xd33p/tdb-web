@@ -5,6 +5,9 @@ import type { Metadata } from 'next'
 import config from '@payload-config'
 import { RootPage, generatePageMetadata } from '@payloadcms/next/views'
 import { importMap } from '../importMap'
+import { redirect } from 'next/navigation'
+
+import { isInstalled } from '@/lib/setup/installed'
 
 type Args = {
   params: Promise<{
@@ -18,7 +21,11 @@ type Args = {
 export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
   generatePageMetadata({ config, params, searchParams })
 
-const Page = ({ params, searchParams }: Args) =>
-  RootPage({ config, params, searchParams, importMap })
+// Sửa tay so với template: chưa cài đặt thì chuyển sang /setup.
+// Lớp chặn thật nằm ở hook của collection Admins.
+const Page = async ({ params, searchParams }: Args) => {
+  if (!(await isInstalled())) redirect('/setup')
+  return RootPage({ config, params, searchParams, importMap })
+}
 
 export default Page

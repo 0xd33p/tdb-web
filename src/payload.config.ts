@@ -1,5 +1,4 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -8,7 +7,11 @@ import { fileURLToPath } from 'url'
 
 import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
+import { Integrations } from './globals/Integrations'
+import { SiteSettings } from './globals/SiteSettings'
+import { emailAdapter } from './lib/email'
 import { requireEnv } from './lib/env'
+import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -27,6 +30,7 @@ export default buildConfig({
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
   collections: [Admins, Media],
+  globals: [SiteSettings, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   graphQL: { disable: true },
@@ -36,17 +40,9 @@ export default buildConfig({
     // Schema chỉ thay đổi qua migration, kể cả khi dev.
     push: false,
     migrationDir: path.resolve(dirname, 'migrations'),
+    // Production tự chạy migration khi khởi động, nên CSDL trống cũng cài được.
+    prodMigrations: migrations,
   }),
-  // Dev: gửi vào Mailpit. Không có SMTP_HOST thì Payload chỉ ghi email ra log.
-  email: process.env.SMTP_HOST
-    ? nodemailerAdapter({
-        defaultFromAddress: 'dev@localhost',
-        defaultFromName: 'thedeepbuild (dev)',
-        transportOptions: {
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT || 1025),
-        },
-      })
-    : undefined,
+  email: emailAdapter,
   sharp,
 })

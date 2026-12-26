@@ -87,8 +87,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+    integrations: Integration;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -316,6 +322,103 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName?: string | null;
+  siteUrl?: string | null;
+  description?: string | null;
+  avatar?: (number | null) | Media;
+  youtube?: string | null;
+  tiktok?: string | null;
+  facebook?: string | null;
+  umamiScriptUrl?: string | null;
+  umamiWebsiteId?: string | null;
+  setupCompletedAt?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integrations".
+ */
+export interface Integration {
+  id: number;
+  /**
+   * Được mã hoá khi lưu. Nhập giá trị mới để thay.
+   */
+  resendApiKey?: string | null;
+  emailFrom?: string | null;
+  emailFromName?: string | null;
+  r2AccountId?: string | null;
+  r2Bucket?: string | null;
+  /**
+   * Được mã hoá khi lưu. Nhập giá trị mới để thay.
+   */
+  r2AccessKeyId?: string | null;
+  /**
+   * Được mã hoá khi lưu. Nhập giá trị mới để thay.
+   */
+  r2SecretAccessKey?: string | null;
+  bankCode?: string | null;
+  bankAccountNumber?: string | null;
+  bankAccountName?: string | null;
+  /**
+   * Được mã hoá khi lưu. Nhập giá trị mới để thay.
+   */
+  sepayWebhookSecret?: string | null;
+  googleClientId?: string | null;
+  /**
+   * Được mã hoá khi lưu. Nhập giá trị mới để thay.
+   */
+  googleClientSecret?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  siteUrl?: T;
+  description?: T;
+  avatar?: T;
+  youtube?: T;
+  tiktok?: T;
+  facebook?: T;
+  umamiScriptUrl?: T;
+  umamiWebsiteId?: T;
+  setupCompletedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integrations_select".
+ */
+export interface IntegrationsSelect<T extends boolean = true> {
+  resendApiKey?: T;
+  emailFrom?: T;
+  emailFromName?: T;
+  r2AccountId?: T;
+  r2Bucket?: T;
+  r2AccessKeyId?: T;
+  r2SecretAccessKey?: T;
+  bankCode?: T;
+  bankAccountNumber?: T;
+  bankAccountName?: T;
+  sepayWebhookSecret?: T;
+  googleClientId?: T;
+  googleClientSecret?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
