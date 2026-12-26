@@ -26,7 +26,7 @@ export function WorkflowList({ workflows, selected, path, hash = '' }: Props) {
                   href={`${path}${chip.slug ? `?chu-de=${chip.slug}` : ''}${hash}`}
                   scroll={false}
                   aria-current={chip.slug === active ? 'true' : undefined}
-                  className="block rounded-full border border-neutral-300 px-4 py-2 text-sm aria-[current]:border-neutral-900 aria-[current]:bg-neutral-900 aria-[current]:text-white home-dark:border-white/15 home-dark:aria-[current]:border-white home-dark:aria-[current]:bg-white home-dark:aria-[current]:text-neutral-950"
+                  className="block rounded-lg border border-line bg-paper px-3 py-2 text-sm hover:border-ink aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-paper"
                 >
                   {chip.name}
                 </Link>
