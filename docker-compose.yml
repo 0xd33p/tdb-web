@@ -1,0 +1,19 @@
+# Chỉ dùng cho máy dev. Production dùng Postgres do Coolify quản lý.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tdb
+      POSTGRES_PASSWORD: tdb
+      POSTGRES_DB: tdb
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+volumes:
+  pgdata:

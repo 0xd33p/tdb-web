@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env*.local
+/media
+coverage/
+*.zip
+*.pem
+.DS_Store
+npm-debug.log*
