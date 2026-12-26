@@ -1,12 +1,15 @@
+import config from '@payload-config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
 
+import { BuyButton } from '@/components/site/BuyButton'
 import { JsonLd } from '@/components/site/JsonLd'
 import { Section } from '@/components/site/Section'
 import { hasVideos, Videos } from '@/components/site/Videos'
+import { paymentConfig } from '@/lib/orders/config'
 import { formatPrice } from '@/lib/price'
 import { baseUrl } from '@/lib/seo'
 import { getSite, photo } from '@/lib/site'
@@ -34,6 +37,7 @@ export default async function WorkflowPage({ params }: Props) {
 
   const cover = photo(workflow.cover)
   const base = baseUrl((await getSite()).siteUrl)
+  const salesOpen = Boolean((await paymentConfig(await getPayload({ config })))?.salesOpen)
   const facts = [
     ['Đầu vào', workflow.input],
     ['Đầu ra', workflow.output],
@@ -54,8 +58,7 @@ export default async function WorkflowPage({ params }: Props) {
             '@type': 'Offer',
             price: workflow.price,
             priceCurrency: 'VND',
-            // Not on sale until checkout exists (DIN-31..33).
-            availability: 'https://schema.org/PreOrder',
+            availability: `https://schema.org/${salesOpen ? 'InStock' : 'PreOrder'}`,
             url: `${base}/workflows/${workflow.slug}`,
           },
         }}
@@ -82,10 +85,7 @@ export default async function WorkflowPage({ params }: Props) {
           <h1 className="display-2">{workflow.title}</h1>
           <p className="text-lg leading-relaxed text-muted">{workflow.summary}</p>
           <p className="font-mono text-2xl font-medium">{formatPrice(workflow.price)}</p>
-          {/* Checkout arrives with DIN-31..33; until then the button leads to the sign-up form. */}
-          <Link href="/#dang-ky" className="btn btn-gold">
-            Sắp mở bán: nhận thông báo
-          </Link>
+          <BuyButton workflow={workflow} />
         </div>
         {cover && (
           <Image

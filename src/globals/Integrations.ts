@@ -32,6 +32,16 @@ export const Integrations: GlobalConfig = {
       type: 'collapsible',
       label: 'Nhận tiền (SePay)',
       fields: [
+        {
+          name: 'salesOpen',
+          label: 'Mở bán (hiện nút Mua)',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: {
+            description:
+              'Webhook SePay: <địa chỉ web>/api/webhooks/sepay, xác thực HMAC-SHA256.',
+          },
+        },
         { name: 'bankCode', label: 'Ngân hàng', type: 'text' },
         { name: 'bankAccountNumber', label: 'Số tài khoản', type: 'text' },
         { name: 'bankAccountName', label: 'Chủ tài khoản', type: 'text' },

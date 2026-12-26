@@ -7,6 +7,8 @@ import { Section } from '@/components/site/Section'
 import { googleClient } from '@/lib/auth/config'
 import { currentCustomer } from '@/lib/auth/session'
 import { safeNext } from '@/lib/auth/urls'
+import { formatPrice } from '@/lib/price'
+import { orderStatuses } from '@/collections/Orders'
 
 export const metadata: Metadata = { title: 'Tài khoản', robots: { index: false } }
 
@@ -39,7 +41,7 @@ export default async function AccountPage({ searchParams }: Props) {
             {customer.name && <span className="block text-ink">{customer.name}</span>}
             {customer.email}
           </p>
-          <p className="text-muted">Workflow đã mua sẽ hiện ở đây khi mở bán.</p>
+          <Orders customerId={customer.id} />
           <form action="/api/auth/logout" method="post">
             <button type="submit" className="btn btn-line">
               Đăng xuất
@@ -74,5 +76,33 @@ export default async function AccountPage({ searchParams }: Props) {
         <p className="text-muted">Đăng nhập sẽ mở cùng lúc với việc bán workflow.</p>
       )}
     </Section>
+  )
+}
+
+async function Orders({ customerId }: { customerId: number }) {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'orders',
+    where: { customer: { equals: customerId } },
+    sort: '-createdAt',
+    limit: 50,
+    depth: 0,
+  })
+  if (!docs.length) return <p className="text-muted">Bạn chưa có đơn hàng nào.</p>
+
+  return (
+    <ul className="w-full divide-y divide-line border-y border-line">
+      {docs.map((order) => (
+        <li key={order.id}>
+          <Link href={`/don-hang/${order.code}`} className="flex flex-wrap gap-x-4 py-3">
+            <span className="font-medium">{order.workflowTitle}</span>
+            <span className="text-muted">{formatPrice(order.amount)}</span>
+            <span className="ml-auto text-muted">
+              {orderStatuses.find((s) => s.value === order.status)?.label}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }

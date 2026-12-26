@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 
 import { demoVideos } from '../fields/demoVideos'
 import { slugify } from '../lib/slug'
@@ -15,6 +15,20 @@ export const Workflows: CollectionConfig = {
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'topic', 'price', 'published', 'featured'] },
   access: { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly },
   defaultSort: ['order', '-createdAt'],
+  hooks: {
+    beforeDelete: [
+      async ({ id, req }) => {
+        const { totalDocs } = await req.payload.count({
+          collection: 'orders',
+          where: { workflow: { equals: id } },
+          req,
+        })
+        if (totalDocs > 0) {
+          throw new APIError('Workflow đã có đơn hàng. Hãy ẩn thay vì xoá.', 400, undefined, true)
+        }
+      },
+    ],
+  },
   fields: [
     { name: 'title', label: 'Tên workflow', type: 'text', required: true },
     {

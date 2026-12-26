@@ -74,6 +74,8 @@ export interface Config {
     posts: Post;
     subscribers: Subscriber;
     customers: Customer;
+    orders: Order;
+    transactions: Transaction;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +90,8 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    transactions: TransactionsSelect<false> | TransactionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -314,6 +318,43 @@ export interface Customer {
   createdAt: string;
 }
 /**
+ * Duyệt tay: đổi Trạng thái sang "Đã thanh toán" sau khi đã thấy tiền về.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  code: string;
+  status: 'pending' | 'paid' | 'review' | 'cancelled';
+  amount: number;
+  customer?: (number | null) | Customer;
+  customerEmail: string;
+  workflow?: (number | null) | Workflow;
+  workflowTitle: string;
+  paidAt?: string | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "transactions".
+ */
+export interface Transaction {
+  id: number;
+  sepayId: string;
+  amount: number;
+  content?: string | null;
+  result: 'matched' | 'amount-mismatch' | 'no-order' | 'wrong-account' | 'extra-payment' | 'cancelled-order';
+  order?: (number | null) | Order;
+  gateway?: string | null;
+  accountNumber?: string | null;
+  referenceCode?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -364,6 +405,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'customers';
         value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'transactions';
+        value: number | Transaction;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -530,6 +579,39 @@ export interface CustomersSelect<T extends boolean = true> {
   googleSub?: T;
   blocked?: T;
   lastLoginAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  code?: T;
+  status?: T;
+  amount?: T;
+  customer?: T;
+  customerEmail?: T;
+  workflow?: T;
+  workflowTitle?: T;
+  paidAt?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "transactions_select".
+ */
+export interface TransactionsSelect<T extends boolean = true> {
+  sepayId?: T;
+  amount?: T;
+  content?: T;
+  result?: T;
+  order?: T;
+  gateway?: T;
+  accountNumber?: T;
+  referenceCode?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -707,6 +789,10 @@ export interface Integration {
    * Được mã hoá khi lưu. Nhập giá trị mới để thay.
    */
   r2SecretAccessKey?: string | null;
+  /**
+   * Webhook SePay: <địa chỉ web>/api/webhooks/sepay, xác thực HMAC-SHA256.
+   */
+  salesOpen?: boolean | null;
   bankCode?: string | null;
   bankAccountNumber?: string | null;
   bankAccountName?: string | null;
@@ -784,6 +870,7 @@ export interface IntegrationsSelect<T extends boolean = true> {
   r2Bucket?: T;
   r2AccessKeyId?: T;
   r2SecretAccessKey?: T;
+  salesOpen?: T;
   bankCode?: T;
   bankAccountNumber?: T;
   bankAccountName?: T;

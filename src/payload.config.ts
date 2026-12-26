@@ -8,9 +8,11 @@ import { fileURLToPath } from 'url'
 import { Admins } from './collections/Admins'
 import { Customers } from './collections/Customers'
 import { Media } from './collections/Media'
+import { Orders } from './collections/Orders'
 import { Posts } from './collections/Posts'
 import { Subscribers } from './collections/Subscribers'
 import { Topics } from './collections/Topics'
+import { Transactions } from './collections/Transactions'
 import { Workflows } from './collections/Workflows'
 import { Integrations } from './globals/Integrations'
 import { Policies } from './globals/Policies'
@@ -37,7 +39,7 @@ export default buildConfig({
     },
     meta: { icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/brand/logo-square-light.svg' }] },
   },
-  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers],
+  collections: [Admins, Media, Workflows, Topics, Posts, Subscribers, Customers, Orders, Transactions],
   globals: [SiteSettings, Policies, Integrations],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
