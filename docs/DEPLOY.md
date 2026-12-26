@@ -19,6 +19,11 @@ Open `http://<server-ip>:8000` **immediately** and create the Coolify admin acco
 In your VPS provider's firewall allow 22, 80, 443, and temporarily 8000, 6001, 6002.
 Once the dashboard works through its own domain, close 8000, 6001 and 6002.
 
+Back up `/data/coolify/source/.env` outside the server (a password manager).
+
+With Tailscale on the VPS and on your computer, use `http://<tailscale-ip>:8000` instead and close
+8000, 6001 and 6002 in the provider's firewall right away. Keep 80 and 443 public.
+
 ## 1. Image on GHCR
 
 1. Push to `main` and wait for the **Actions** run to pass.
