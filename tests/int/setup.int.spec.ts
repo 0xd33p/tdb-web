@@ -86,6 +86,30 @@ describe('Setup Wizard', () => {
     expect(await findWorkflow('ban-nhap', payload)).toBeNull()
   })
 
+  it('publishes posts with a date and keeps drafts hidden', async () => {
+    const { findPost, getPosts } = await import('../../src/lib/posts')
+    const content = {
+      root: { type: 'root', version: 1, format: '' as const, indent: 0, direction: null,
+        children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', version: 1, text: 'Nội dung' }] }],
+      },
+    }
+    const data = { excerpt: 'Tóm tắt', content }
+    const draft = await payload.create({
+      collection: 'posts',
+      data: { ...data, title: 'Bài nháp', slug: '' },
+    })
+    expect(draft.publishedAt).toBeFalsy()
+    expect(await findPost('bai-nhap', payload)).toBeNull()
+
+    const live = await payload.update({
+      collection: 'posts',
+      id: draft.id,
+      data: { published: true },
+    })
+    expect(live.publishedAt).toBeTruthy()
+    expect((await getPosts(payload)).map((p) => p.slug)).toEqual(['bai-nhap'])
+  })
+
   it('blocks creating an admin outside /setup', async () => {
     await expect(
       payload.create({

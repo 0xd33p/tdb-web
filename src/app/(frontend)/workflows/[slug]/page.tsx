@@ -4,9 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { JsonLd } from '@/components/site/JsonLd'
 import { hasVideos, Videos } from '@/components/site/Videos'
 import { formatPrice } from '@/lib/price'
-import { photo } from '@/lib/site'
+import { baseUrl } from '@/lib/seo'
+import { getSite, photo } from '@/lib/site'
 import { getWorkflow } from '@/lib/workflows'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -30,6 +32,7 @@ export default async function WorkflowPage({ params }: Props) {
   if (!workflow) notFound()
 
   const cover = photo(workflow.cover)
+  const base = baseUrl((await getSite()).siteUrl)
   const facts = [
     ['Đầu vào', workflow.input],
     ['Đầu ra', workflow.output],
@@ -40,6 +43,34 @@ export default async function WorkflowPage({ params }: Props) {
 
   return (
     <article className="flex flex-col gap-14 pt-8">
+      <JsonLd
+        data={{
+          '@type': 'Product',
+          name: workflow.title,
+          description: workflow.summary,
+          image: cover ? `${base}${cover.src}` : undefined,
+          offers: {
+            '@type': 'Offer',
+            price: workflow.price,
+            priceCurrency: 'VND',
+            // Not on sale until checkout exists (DIN-31..33).
+            availability: 'https://schema.org/PreOrder',
+            url: `${base}/workflows/${workflow.slug}`,
+          },
+        }}
+      />
+      {Boolean(workflow.faq?.length) && (
+        <JsonLd
+          data={{
+            '@type': 'FAQPage',
+            mainEntity: workflow.faq?.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          }}
+        />
+      )}
       <header className={`grid items-center gap-8 ${cover ? 'md:grid-cols-2' : ''}`}>
         <div className="flex max-w-xl flex-col items-start gap-4">
           <h1 className="text-4xl font-bold tracking-tight text-balance">{workflow.title}</h1>

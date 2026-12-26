@@ -5,7 +5,7 @@ type Social = { youtube?: string | null; tiktok?: string | null; facebook?: stri
 
 export function Header({ siteName }: { siteName: string }) {
   return (
-    <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5">
+    <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
       <Link href="/" className="flex items-center gap-2 font-bold">
         <Image src="/brand/logo-dark.svg" alt="" width={28} height={28} />
         {siteName}
@@ -13,6 +13,9 @@ export function Header({ siteName }: { siteName: string }) {
       <nav className="flex gap-5 text-sm">
         <Link href="/workflows" className="hover:underline">
           Workflows
+        </Link>
+        <Link href="/blog" className="hover:underline">
+          Blog
         </Link>
         <Link href="/gioi-thieu" className="hover:underline">
           Giới thiệu

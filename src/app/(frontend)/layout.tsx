@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 
 import { Footer, Header } from '@/components/site/Chrome'
@@ -38,6 +39,10 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <Header siteName={siteName} />
         <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-20">{children}</main>
         <Footer siteName={siteName} social={site} />
+        {/* Umami: cookie-free analytics, loaded only once both values are set in /admin. */}
+        {site.umamiScriptUrl?.startsWith('https://') && site.umamiWebsiteId && (
+          <Script src={site.umamiScriptUrl} data-website-id={site.umamiWebsiteId} />
+        )}
       </body>
     </html>
   )

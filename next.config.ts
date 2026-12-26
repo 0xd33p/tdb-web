@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   // Avatar upload in the Setup Wizard (5 MB max).
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
   images: {
+    formats: ['image/avif', 'image/webp'],
     localPatterns: [
       {
         pathname: '/api/media/file/**',

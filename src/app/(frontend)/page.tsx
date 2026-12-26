@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -6,6 +7,8 @@ import { hasVideos, Videos } from '@/components/site/Videos'
 import { WorkflowGrid } from '@/components/site/WorkflowGrid'
 import { getSite, photo } from '@/lib/site'
 import { getWorkflows } from '@/lib/workflows'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function HomePage() {
   const site = await getSite()
