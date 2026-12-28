@@ -10,6 +10,7 @@ import * as migration_20261226_064502_orders from './20261226_064502_orders';
 import * as migration_20261226_074212_library from './20261226_074212_library';
 import * as migration_20261226_083503_marketing from './20261226_083503_marketing';
 import * as migration_20261226_093143_course_waitlist from './20261226_093143_course_waitlist';
+import * as migration_20261228_060011_workflow_guide from './20261228_060011_workflow_guide';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261226_093143_course_waitlist.up,
     down: migration_20261226_093143_course_waitlist.down,
-    name: '20261226_093143_course_waitlist'
+    name: '20261226_093143_course_waitlist',
+  },
+  {
+    up: migration_20261228_060011_workflow_guide.up,
+    down: migration_20261228_060011_workflow_guide.down,
+    name: '20261228_060011_workflow_guide'
   },
 ];

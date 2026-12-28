@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig } from 'payload'
 
 import { demoVideos } from '../fields/demoVideos'
 import { slugify } from '../lib/slug'
+import { youtubeId } from '../lib/youtube'
 
 const adminOnly = ({ req }: { req: { user: unknown } }) => Boolean(req.user)
 
@@ -82,6 +83,52 @@ export const Workflows: CollectionConfig = {
     { name: 'cover', label: 'Ảnh bìa', type: 'upload', relationTo: 'media' },
     demoVideos,
     { name: 'description', label: 'Mô tả chi tiết', type: 'richText' },
+    {
+      name: 'audience',
+      label: 'Phù hợp với ai',
+      type: 'array',
+      labels: { singular: 'Đối tượng', plural: 'Đối tượng' },
+      admin: { description: 'Mỗi dòng một đối tượng hoặc một nhu cầu. Để trống: ẩn mục này.' },
+      fields: [{ name: 'text', label: 'Nội dung', type: 'text', required: true }],
+    },
+    {
+      name: 'includes',
+      label: 'Trong gói có gì',
+      type: 'array',
+      labels: { singular: 'Mục', plural: 'Mục' },
+      admin: { description: 'Để trống: ẩn mục này.' },
+      fields: [{ name: 'text', label: 'Nội dung', type: 'text', required: true }],
+    },
+    {
+      name: 'guide',
+      label: 'Hướng dẫn sử dụng',
+      type: 'array',
+      labels: { singular: 'Bước', plural: 'Bước' },
+      admin: {
+        description:
+          'Người đã mua xem đủ tại /workflows/<đường-dẫn>/huong-dan. Khách chỉ thấy tên bước, trừ bước tick "Cho xem trước".',
+      },
+      fields: [
+        { name: 'title', label: 'Tên bước', type: 'text', required: true },
+        { name: 'free', label: 'Cho xem trước (công khai)', type: 'checkbox', defaultValue: false },
+        { name: 'content', label: 'Nội dung', type: 'richText' },
+        {
+          name: 'command',
+          label: 'Lệnh hoặc câu nhắc để sao chép',
+          type: 'textarea',
+          admin: { description: 'Hiện trong khung có nút Sao chép.' },
+        },
+        {
+          name: 'video',
+          label: 'Video hướng dẫn (link YouTube)',
+          type: 'text',
+          validate: (value: unknown) =>
+            !value ||
+            (typeof value === 'string' && youtubeId(value) !== null) ||
+            'Dán link video YouTube (watch, youtu.be hoặc shorts).',
+        },
+      ],
+    },
     { name: 'input', label: 'Đầu vào (bạn cần đưa vào gì)', type: 'textarea' },
     { name: 'output', label: 'Đầu ra (nhận được gì)', type: 'textarea' },
     { name: 'requirements', label: 'Yêu cầu (phần mềm, tài khoản)', type: 'textarea' },

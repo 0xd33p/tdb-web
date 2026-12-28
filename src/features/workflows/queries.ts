@@ -31,4 +31,15 @@ export async function findWorkflow(slug: string, payload?: Payload) {
   return docs[0] ?? null
 }
 
+/** Includes hidden workflows: only for pages that check the buyer or an admin themselves. */
+export async function findAnyWorkflow(slug: string, payload?: Payload) {
+  const { docs } = await (payload ?? (await client())).find({
+    collection: 'workflows',
+    where: { slug: { equals: slug } },
+    depth: 0,
+    limit: 1,
+  })
+  return docs[0] ?? null
+}
+
 export const getWorkflow = cache((slug: string) => findWorkflow(slug))

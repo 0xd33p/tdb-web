@@ -2,9 +2,11 @@ import config from '@payload-config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
+import { SubscribeForm } from '@/features/marketing'
 import { BuyButton } from '@/features/orders'
 import { JsonLd } from '@/shared/components/JsonLd'
 import { Section } from '@/shared/components/Section'
@@ -51,6 +53,18 @@ export default async function WorkflowPage({ params, searchParams }: Props) {
     ['Thời gian mỗi video', workflow.timePerVideo],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]))
 
+  const page = `/workflows/${workflow.slug}`
+  const guide = workflow.guide ?? []
+  const lists = [
+    ['Phù hợp với ai', workflow.audience],
+    ['Trong gói có gì', workflow.includes],
+  ].filter((list): list is [string, { id?: string | null; text: string }[]] => Boolean(list[1]?.length))
+  const steps = [
+    ['Mua và tải về', 'Đăng nhập Google, chuyển khoản, nhận tệp .zip ngay trên trang đơn hàng.'],
+    ['Mở bằng Claude hoặc Codex', 'Giải nén rồi mở thư mục bằng trợ lý AI bạn đang dùng.'],
+    ['Làm theo hướng dẫn', 'Đi từng bước để ra video đầu tiên, rồi lặp lại cho loạt tiếp theo.'],
+  ]
+
   return (
     <article>
       <JsonLd
@@ -90,7 +104,19 @@ export default async function WorkflowPage({ params, searchParams }: Props) {
           <h1 className="display-2">{workflow.title}</h1>
           <p className="text-lg leading-relaxed text-muted">{workflow.summary}</p>
           <p className="font-mono text-2xl font-medium">{formatPrice(workflow.price)}</p>
-          <BuyButton workflow={workflow} badCoupon={(await searchParams).ma === 'loi'} />
+          <div id="mua" className="scroll-mt-24">
+            <BuyButton workflow={workflow} badCoupon={(await searchParams).ma === 'loi'} />
+          </div>
+          <p className="text-sm text-muted">
+            Dùng cho kênh của bạn và làm cho khách hàng, không bán lại tệp.{' '}
+            <Link href="/dieu-khoan" className="underline">
+              Điều khoản
+            </Link>
+            {' · '}
+            <Link href="/hoan-tien" className="underline">
+              Hoàn tiền khi tệp lỗi
+            </Link>
+          </p>
         </div>
         {cover && (
           <Image
@@ -109,6 +135,39 @@ export default async function WorkflowPage({ params, searchParams }: Props) {
           <Videos videos={workflow.demoVideos} />
         </Section>
       )}
+
+      {lists.length > 0 && (
+        <Section className="grid gap-10 lg:grid-cols-2">
+          {lists.map(([label, items]) => (
+            <div key={label} className="flex flex-col gap-6">
+              <h2 className="display-2">{label}</h2>
+              <ul className="divide-y divide-line border-y border-line">
+                {items.map((item) => (
+                  <li key={item.id} className="flex gap-3 py-3">
+                    <span aria-hidden className="text-gold">
+                      ✓
+                    </span>
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Section>
+      )}
+
+      <Section tone="panel" className="flex flex-col gap-8">
+        <h2 className="display-2">Cách dùng trong 3 bước</h2>
+        <ol className="grid gap-6 md:grid-cols-3">
+          {steps.map(([title, text], i) => (
+            <li key={title} className="flex flex-col gap-2 rounded-xl border border-line bg-paper p-5">
+              <p className="eyebrow">Bước {i + 1}</p>
+              <h3 className="text-lg font-bold">{title}</h3>
+              <p className="text-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       {workflow.description && (
         <Section>
@@ -130,6 +189,27 @@ export default async function WorkflowPage({ params, searchParams }: Props) {
         </Section>
       )}
 
+      {guide.length > 0 && (
+        <Section className="grid gap-8 lg:grid-cols-2">
+          <div className="flex flex-col items-start gap-4">
+            <h2 className="display-2">Hướng dẫn đi kèm</h2>
+            <p className="text-muted">{guide.length} bước, mở ngay trên web sau khi mua.</p>
+            <Link href={`${page}/huong-dan`} className="btn btn-line">
+              {guide.some((step) => step.free) ? 'Xem thử hướng dẫn' : 'Xem mục lục'}
+            </Link>
+          </div>
+          <ol className="divide-y divide-line border-y border-line">
+            {guide.map((step, i) => (
+              <li key={step.id} className="flex items-baseline gap-3 py-3">
+                <span className="font-mono text-muted">{i + 1}</span>
+                <span className="flex-1">{step.title}</span>
+                {step.free && <span className="eyebrow">Xem trước</span>}
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
       {Boolean(workflow.faq?.length) && (
         <Section className="grid gap-8 lg:grid-cols-2">
           <h2 className="display-2">Câu hỏi thường gặp</h2>
@@ -143,6 +223,21 @@ export default async function WorkflowPage({ params, searchParams }: Props) {
           </div>
         </Section>
       )}
+
+      <Section tone="panel" className="grid gap-10 lg:grid-cols-2">
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="display-2">{workflow.title}</h2>
+          <p className="font-mono text-2xl font-medium">{formatPrice(workflow.price)}</p>
+          <a href="#mua" className="btn btn-gold">
+            {salesOpen ? 'Mua workflow này' : 'Xem tình trạng mở bán'}
+          </a>
+        </div>
+        <div className="flex max-w-md flex-col gap-4">
+          <h2 className="text-xl font-bold">Chưa sẵn sàng mua?</h2>
+          <p className="text-muted">Để lại email để nhận tin về workflow mới.</p>
+          <SubscribeForm />
+        </div>
+      </Section>
     </article>
   )
 }

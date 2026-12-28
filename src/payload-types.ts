@@ -236,6 +236,54 @@ export interface Workflow {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Mỗi dòng một đối tượng hoặc một nhu cầu. Để trống: ẩn mục này.
+   */
+  audience?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Để trống: ẩn mục này.
+   */
+  includes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Người đã mua xem đủ tại /workflows/<đường-dẫn>/huong-dan. Khách chỉ thấy tên bước, trừ bước tick "Cho xem trước".
+   */
+  guide?:
+    | {
+        title: string;
+        free?: boolean | null;
+        content?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        /**
+         * Hiện trong khung có nút Sao chép.
+         */
+        command?: string | null;
+        video?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   input?: string | null;
   output?: string | null;
   requirements?: string | null;
@@ -582,6 +630,28 @@ export interface WorkflowsSelect<T extends boolean = true> {
         id?: T;
       };
   description?: T;
+  audience?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  includes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  guide?:
+    | T
+    | {
+        title?: T;
+        free?: T;
+        content?: T;
+        command?: T;
+        video?: T;
+        id?: T;
+      };
   input?: T;
   output?: T;
   requirements?: T;

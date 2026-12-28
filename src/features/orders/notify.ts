@@ -20,11 +20,24 @@ export async function sendPaidEmail(payload: Payload, orderId: number): Promise<
       `Cảm ơn bạn đã mua "${order.workflowTitle}" (đơn ${order.code}).`,
       'Đăng nhập bằng đúng tài khoản Google đã mua để tải tệp:',
     ]
+    const workflowId = typeof order.workflow === 'object' ? order.workflow?.id : order.workflow
+    const workflow = workflowId
+      ? await payload.findByID({ collection: 'workflows', id: workflowId, depth: 0, disableErrors: true })
+      : null
+    const links = [link]
+    const guide = workflow?.guide?.length ? `${origin}/workflows/${workflow.slug}/huong-dan` : null
+    if (guide) links.push(guide)
     const sent = await payload.sendEmail({
       to: order.customerEmail,
       subject: `Đơn ${order.code} đã thanh toán`,
-      text: [...lines, link].join('\n\n'),
-      html: `${lines.map((l) => `<p>${escape(l)}</p>`).join('')}<p><a href="${escape(link)}">${escape(link)}</a></p>`,
+      text: [...lines, link, ...(guide ? ['Hướng dẫn sử dụng:', guide] : [])].join('\n\n'),
+      html: [
+        ...lines.map((l) => `<p>${escape(l)}</p>`),
+        ...links.map(
+          (href, i) =>
+            `${i ? '<p>Hướng dẫn sử dụng:</p>' : ''}<p><a href="${escape(href)}">${escape(href)}</a></p>`,
+        ),
+      ].join(''),
     })
     // The adapter returns nothing when email is not configured.
     if (sent === undefined) return

@@ -53,6 +53,11 @@ export default async function OrderPage({ params }: Props) {
           ) : (
             <p className="text-muted">Tệp đang được chuẩn bị. Chúng tôi sẽ liên hệ qua email.</p>
           )}
+          {Boolean(workflow?.guide?.length) && (
+            <Link href={`/workflows/${workflow?.slug}/huong-dan`} className="btn btn-line">
+              Xem hướng dẫn sử dụng
+            </Link>
+          )}
         </>
       )}
       {order.status === 'review' && (
